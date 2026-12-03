@@ -11,7 +11,7 @@ Last update: October 2026.
 
 | | |
 |---|---|
-| Parks | 99 across 30 states: 92 open, 3 coming (announced / under construction), 4 closed |
+| Parks | 99 across 30 states: 93 open, 3 coming (announced / under construction), 3 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain |
@@ -495,6 +495,10 @@ Status: Closed 2026, and a note. No Reopens stat, because no reopening date
 has been announced. The park link now points at the resort's closure page.
 Row stays in the list (Loam tag unchanged). No count change.
 
+Update (Dec 2026): Reopens stat "2027 (expected)" added and the note now says
+"Expected to re-open for 2027; verify on the resort's website" (per Jon). The
+Loam tag was removed in the December Loam Pass check, since Loam no longer lists it.
+
 Source: marquettemountain.com/summer-closures-lift-upgrades/ and
 marquettemountain.com/the-mountain/lift-terrain-status-spring/ (supplied by
 Jon, Oct 2026).
@@ -705,23 +709,30 @@ Both are lift-served Loam Pass destinations that weren't in the guide.
 - **Granite Gorge Bike Park, Keene NH:** open, New (reopened 2022), Loam. 525 ft,
   8 trails, ~2 miles, Sat&ndash;Sun May&ndash;Oct. The resort confirms lift access ("if
   the park is open, the lift is running") and has no on-site rentals.
-- **Taos Ski Valley Bike Park, NM:** marked **closed** (same pattern as Marquette),
-  Loam. 1,992 ft, 12 trails, ~11 miles, June&ndash;Sept when open. The resort's
-  biking page says "The Bike Park is closed for the Summer 26 season" and gives no
-  reason or reopening date, so there is no Reopens stat; Loam Pass still lists it
-  for 2027.
+- **Taos Ski Valley Bike Park, NM:** open, Loam. 1,992 ft, 12 trails, ~11 miles,
+  June&ndash;Sept. (First added as closed: the resort's biking page says "The Bike
+  Park is closed for the Summer 26 season", but that means the 2026 season has
+  ended, not that it didn't run. Corrected by Jon, Dec 2026.)
 
 Coordinates from OpenStreetMap (Nominatim). Vertical, trail count and miles are
 Loam Pass's figures; Trailforks blocked automated access, so they aren't
 cross-checked there. State counts: New Hampshire 5 &rarr; 6, New Mexico 2 &rarr; 3.
 Total: 97 &rarr; 99 parks.
 
+Markup fix (Dec 2026): when these two rows were first inserted, the parks just
+above them (Cranmore, Pajarito) lost their closing `</div>`, which ended up inside
+the new row's header. The page still rendered, but the rows were nested wrongly.
+Repaired; every state section now has matching open/close tags and all 99 rows parse
+as separate rows.
+
 Access roads: both parks were 17&ndash;20 km from the road-trip network, so
 `tools/fetch-park-access.py` added three OpenStreetMap roads (Granite Gorge: NH-9
 and NH-12; Taos: NM-150) and `NA_ROADS` was rebuilt in both guides (54 access
-roads, ~177 KB). Known gap: Natural Earth seems to lack NM-68 (Espa&ntilde;ola&ndash;Taos), so
-a trip from Albuquerque or Santa Fe to Taos or Angel Fire detours via I-25 and
-Cimarron Canyon (~520 km vs a real ~220 km).
+roads, ~177 KB). NM-68 (Espa&ntilde;ola&ndash;Taos) was missing from Natural Earth, so trips from
+Albuquerque or Santa Fe to Taos or Angel Fire detoured via I-25 and Cimarron
+Canyon (~520 km). Fixed by adding NM-68 as a 55th access road (OpenStreetMap via
+OSRM, 76.8 km from Taos to the network near Espa&ntilde;ola): Albuquerque &rarr; Taos
+is now 239 km, &rarr; Angel Fire 240 km, Santa Fe &rarr; Taos 137 km.
 
 Sources: granitegorge.com/bike-park/, skitaos.com/biking,
 loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
