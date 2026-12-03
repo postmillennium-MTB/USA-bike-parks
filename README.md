@@ -12,7 +12,7 @@ Last update: October 2026.
 | | |
 |---|---|
 | Parks | 97 across 30 states: 91 open, 3 coming (announced / under construction), 3 closed |
-| Loam Pass | 27 parks flagged |
+| Loam Pass | 41 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain |
 | Scope | Lift-access, downhill-oriented riding only (pump tracks, skills parks and shuttle-only operations are excluded) |
@@ -673,6 +673,32 @@ map (simplest, but a second copy of the state layer in memory), or the existing 
 moves between panels when the tab switches.
 
 ---
+
+### Loam Pass flags checked against loampass.com (December 2026)
+
+Compared every row against the destination list on loampass.com (81 destinations
+in all, read Dec 3, 2026; the site is selling the 2027 pass and says the 2026 pass
+is no longer available). 27 &rarr; 41 parks flagged.
+
+- **Added (16):** Sunrise (AZ, listed as Sunrise Peak Resort), Granby Ranch,
+  Powderhorn, Brighton, Powder Ridge, Sugarloaf, Saddleback, Greek Peak, Bolton
+  Valley, Bryce, Massanutten, Whitefish, Timberline, Brundage, Grand Targhee,
+  Silver Mountain.
+- **Removed (2):** Dodge Ridge (no longer listed; its old Loam page returns 404)
+  and Marquette Mountain (no longer listed; the row stays closed for 2026).
+- **Lift-served Loam destinations not in this guide:** Taos Ski Valley (NM; Loam
+  lists lift service, 1,992 ft, 12 trails, June&ndash;Sept) and Granite Gorge (Keene,
+  NH; lift service, 525 ft, 8 trails). Not added: a new park needs its own check
+  against the resort's site first.
+- **Out of scope (shuttle or pedal access, no lift):** Kissing Bridge, Luise&ntilde;o,
+  Vailocity, Shepherd Mountain, Howler, WildSide, Windrock, Legacy, Kingdom Trails
+  and the shuttle companies.
+
+Only the Loam flag and tag changed; no stats, notes or park counts. Footer
+"Last update" moved to December 2026.
+
+Source: loampass.com/Destinations and the per-resort pages under
+loampass.com/Destination/.
 
 ## How the data flows
 
