@@ -11,8 +11,8 @@ Last update: October 2026.
 
 | | |
 |---|---|
-| Parks | 97 across 30 states: 91 open, 3 coming (announced / under construction), 3 closed |
-| Loam Pass | 41 parks flagged (checked against loampass.com, Dec 3, 2026) |
+| Parks | 99 across 30 states: 92 open, 3 coming (announced / under construction), 4 closed |
+| Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain |
 | Scope | Lift-access, downhill-oriented riding only (pump tracks, skills parks and shuttle-only operations are excluded) |
@@ -686,10 +686,8 @@ is no longer available). 27 &rarr; 41 parks flagged.
   Silver Mountain.
 - **Removed (2):** Dodge Ridge (no longer listed; its old Loam page returns 404)
   and Marquette Mountain (no longer listed; the row stays closed for 2026).
-- **Lift-served Loam destinations not in this guide:** Taos Ski Valley (NM; Loam
-  lists lift service, 1,992 ft, 12 trails, June&ndash;Sept) and Granite Gorge (Keene,
-  NH; lift service, 525 ft, 8 trails). Not added: a new park needs its own check
-  against the resort's site first.
+- **Lift-served Loam destinations that were missing:** Taos Ski Valley and Granite
+  Gorge, now added (see the next entry).
 - **Out of scope (shuttle or pedal access, no lift):** Kissing Bridge, Luise&ntilde;o,
   Vailocity, Shepherd Mountain, Howler, WildSide, Windrock, Legacy, Kingdom Trails
   and the shuttle companies.
@@ -699,6 +697,27 @@ Only the Loam flag and tag changed; no stats, notes or park counts. Footer
 
 Source: loampass.com/Destinations and the per-resort pages under
 loampass.com/Destination/.
+
+### Taos Ski Valley (NM) and Granite Gorge (NH) added (December 2026)
+
+Both are lift-served Loam Pass destinations that weren't in the guide.
+
+- **Granite Gorge Bike Park, Keene NH:** open, New (reopened 2022), Loam. 525 ft,
+  8 trails, ~2 miles, Sat&ndash;Sun May&ndash;Oct. The resort confirms lift access ("if
+  the park is open, the lift is running") and has no on-site rentals.
+- **Taos Ski Valley Bike Park, NM:** marked **closed** (same pattern as Marquette),
+  Loam. 1,992 ft, 12 trails, ~11 miles, June&ndash;Sept when open. The resort's
+  biking page says "The Bike Park is closed for the Summer 26 season" and gives no
+  reason or reopening date, so there is no Reopens stat; Loam Pass still lists it
+  for 2027.
+
+Coordinates from OpenStreetMap (Nominatim). Vertical, trail count and miles are
+Loam Pass's figures; Trailforks blocked automated access, so they aren't
+cross-checked there. State counts: New Hampshire 5 &rarr; 6, New Mexico 2 &rarr; 3.
+Total: 97 &rarr; 99 parks.
+
+Sources: granitegorge.com/bike-park/, skitaos.com/biking,
+loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
 
 ## How the data flows
 
@@ -719,7 +738,7 @@ chart, the map, stats, and mountain views** — nothing else needs touching,
 Your original file had no latitude/longitude anywhere, so a `COORDS` lookup
 table (keyed by exact park name) was built from general knowledge of each
 resort's location — resort base area where known, town center otherwise.
-All 97 parks in the current list have a coordinate and pin successfully, but
+All 99 parks in the current list have a coordinate and pin successfully, but
 these are **approximate, not surveyed**. Worth a spot-check on the more
 obscure ones:
 
