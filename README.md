@@ -716,6 +716,13 @@ Loam Pass's figures; Trailforks blocked automated access, so they aren't
 cross-checked there. State counts: New Hampshire 5 &rarr; 6, New Mexico 2 &rarr; 3.
 Total: 97 &rarr; 99 parks.
 
+Access roads: both parks were 17&ndash;20 km from the road-trip network, so
+`tools/fetch-park-access.py` added three OpenStreetMap roads (Granite Gorge: NH-9
+and NH-12; Taos: NM-150) and `NA_ROADS` was rebuilt in both guides (54 access
+roads, ~177 KB). Known gap: Natural Earth seems to lack NM-68 (Espa&ntilde;ola&ndash;Taos), so
+a trip from Albuquerque or Santa Fe to Taos or Angel Fire detours via I-25 and
+Cimarron Canyon (~520 km vs a real ~220 km).
+
 Sources: granitegorge.com/bike-park/, skitaos.com/biking,
 loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
 
