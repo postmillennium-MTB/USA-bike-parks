@@ -110,6 +110,11 @@ tool, or periodically on your own initiative, check both directions:
   swap the "Coming" tag for "New" (keep `data-new="true"` for a season),
   and replace estimated stats with confirmed ones from a primary source —
   cite it in the commit message.
+- Map pins come from `COORDS`, keyed by the park's name **without** any trailing
+  bracketed note ("Bluewood Bike Park", not "... (Under Construction)"); `coordsFor()`
+  strips the note before the lookup, so dropping "(Under Construction)" from a row's
+  name keeps its pin. A brand-new park needs a `COORDS` entry under its plain name, or
+  it is left off the map and road trips (the browser console names any such park).
 
 **Temporary closures** (a season skipped for financial, lift-mechanical,
 wildfire/flood, or ownership-transition reasons — not normal off-season,

@@ -5,18 +5,18 @@ inlined, fonts come from Google Fonts) embedded by iframe on
 postmillenniumrenaissance.com and in Pinkbike articles. Deploy by replacing
 `index.html` in the `postmillennium-MTB/USA-bike-parks` repo via GitHub's web UI.
 
-Last update: October 2026.
+Last update: December 2026.
 
 ## Current state
 
 | | |
 |---|---|
-| Parks | 99 across 30 states: 93 open, 3 coming (announced / under construction), 3 closed |
+| Parks | 99 across 30 states: 95 open, 3 coming (announced / under construction), 1 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain |
 | Scope | Lift-access, downhill-oriented riding only (pump tracks, skills parks and shuttle-only operations are excluded) |
-| File size | ~774 KB (most of it inlined Leaflet, the state-boundary data and the ~144 KB highway network) |
+| File size | ~885 KB (most of it inlined Leaflet, the state-boundary data and the ~177 KB US + Canada highway network) |
 
 Maintainer conventions — how to add, close and retire parks, the scope rule, the
 contrast standard and the shared Mountain chart — live in `CLAUDE.md`. The Canadian
@@ -736,6 +736,22 @@ is now 239 km, &rarr; Angel Fire 240 km, Santa Fe &rarr; Taos 137 km.
 
 Sources: granitegorge.com/bike-park/, skitaos.com/biking,
 loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
+
+### Link previews, map-pin lookup and a link to the Canada guide (December 2026)
+
+- **Link previews.** The page now has a description, a canonical link to
+  postmillenniumrenaissance.com/parks-us/, and Open Graph / Twitter tags, so a shared
+  github.io link shows a title, a line of text and the PMR icon instead of a bare URL.
+  The favicon tags were also missing from this page (the files were in the repo); they are
+  now linked with relative paths, as in the Canada guide.
+- **Map pins survive a status rename.** `COORDS` is now keyed by the park's name without any
+  trailing bracketed note, and `coordsFor()` strips that note before looking it up. Before,
+  renaming "Bluewood Bike Park (Under Construction)" to "Bluewood Bike Park" when it opens
+  would have dropped it from the map and road trips with no warning. A row with no entry now
+  logs a console warning naming the park. Keys changed: Bluewood, Deer Mountain Village,
+  Trails at Mena.
+- **Link to the Canada guide** in the footer, to its PMR site page.
+- Current-state table above refreshed (counts, file size).
 
 ## How the data flows
 

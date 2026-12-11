@@ -5,6 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>US Lift-Served Bike Parks</title>
+<meta name="description" content="Every lift-served mountain bike park in the US, with a map, stats and a road-trip planner.">
+<link rel="canonical" href="https://www.postmillenniumrenaissance.com/parks-us/">
+<!-- Link previews. og:url is the PMR site page the Share button sends; the image is this repo's own
+     apple-touch-icon with a "summary" card, per the PMR build standard (the site wrapper page uses the
+     shared 1200x630 image). Keep the description in step with SHARE.text below. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.postmillenniumrenaissance.com/parks-us/">
+<meta property="og:title" content="US Lift-Served Bike Parks">
+<meta property="og:description" content="Every lift-served mountain bike park in the US, with a map, stats and a road-trip planner.">
+<meta property="og:image" content="https://postmillennium-mtb.github.io/USA-bike-parks/apple-touch-icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="US Lift-Served Bike Parks">
+<meta name="twitter:description" content="Every lift-served mountain bike park in the US, with a map, stats and a road-trip planner.">
+<!-- Favicons: relative paths (no leading slash), because the page is served from a subpath on github.io. -->
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon-32x32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
 <style id="leaflet-css">/* Leaflet 1.9.4 */
 /* required styles */
@@ -3635,6 +3652,7 @@ body.theme-142{--trip-loam:#49b02e}
 <footer>
   <p>Last update: December 2026. Base list sourced from <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-united-states/" target="_blank">Two Wheeled Wanderer</a> &mdash; Becky Timbers' website. Loam Pass status subject to change. Always verify hours and season status directly with each park before visiting.</p>
   <p>Trail counts, vert, and season dates are approximate and subject to change. Inclusion requires chairlift or gondola access for bikes; shuttle-only parks excluded.</p>
+  <p>Heading north? See the <a href="https://www.postmillenniumrenaissance.com/parks-ca/" target="_blank" rel="noopener">Canada lift-served bike parks guide</a> (English and French).</p>
   <p>Sources: park websites, <a href="https://www.twowheeledwanderer.com/posts/mountain-bike-parks-united-states/" target="_blank">Becky Timbers</a>, Trailforks, Singletracks, Gravity Logic, Kodiak Trail Works, UCI MTB World Series, and others.</p>
   <p class="texture-credit">Road-trip highways and the Canada outline: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 1:10m roads and 1:50m boundaries (public domain), simplified. Park access roads: &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), routed with <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>.</p>
   <p class="texture-credit">Background patterns from US Design Patents No. 14,685 (Eugene A. Crowe, 1884) and No. 268,339, both expired.</p>
@@ -3897,7 +3915,11 @@ pieToggle.addEventListener('click',()=>{
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* Approximate coordinates — resort base area where known, otherwise the town
-   centre. Good to roughly a few hundred metres, which is plenty at the zoom
+   centre. Keyed by the park's name WITHOUT any trailing status note in brackets
+   ("Bluewood Bike Park", not "Bluewood Bike Park (Under Construction)"): the
+   lookup (coordsFor, below) strips that note, so a park keeps its pin when its
+   status text changes. A row whose name has no entry here is left off the map and
+   out of road trips, and a console warning names it. Good to roughly a few hundred metres, which is plenty at the zoom
    levels this map uses, but these are ESTIMATES, not surveyed points. */
 const COORDS = {
   'Inclined Plane Trails':[40.3230,-78.9250],
@@ -3905,7 +3927,7 @@ const COORDS = {
   'Hilltop Bike Park':[61.1050,-149.7450],
   'Sunrise Bike Park':[33.9800,-109.5800],
   'OZ Trails Bike Park':[36.4800,-94.2700],
-  'Trails at Mena (Under Construction)':[34.5860,-94.2400],
+  'Trails at Mena':[34.5860,-94.2400],
   'Mammoth Mountain Bike Park':[37.6510,-119.0320],
   'Northstar Bike Park':[39.2740,-120.1210],
   'Snow Summit Bike Park':[34.2280,-116.8920],
@@ -3971,7 +3993,7 @@ const COORDS = {
   'Mt. Bachelor Bike Park':[43.9790,-121.6880],
   'Mt. Hood Skibowl Bike Park':[45.3040,-121.7660],
   'Blue Mountain Bike Park':[40.8180,-75.5150],
-  'Deer Mountain Village Bike Park (Under Development)':[44.3167,-103.8000],
+  'Deer Mountain Village Bike Park':[44.3167,-103.8000],
   'Spider Mountain Bike Park':[30.8600,-98.4100],
   'Deer Valley Bike Park':[40.6370,-111.4780],
   'Solitude Mountain Bike Park':[40.6200,-111.5910],
@@ -3988,7 +4010,7 @@ const COORDS = {
   'Bryce Bike Park':[38.8100,-78.7600],
   'Stevens Pass Bike Park':[47.7460,-121.0890],
   'Summit Bike Park \u2014 Snoqualmie Pass':[47.4240,-121.4160],
-  'Bluewood Bike Park (Under Construction)':[46.0820,-117.8510],
+  'Bluewood Bike Park':[46.0820,-117.8510],
   'Snowshoe Mountain Bike Park':[38.4110,-79.9960],
   'Jackson Hole Mountain Resort Bike Park':[43.5870,-110.8280],
   'Snow King Mountain':[43.4650,-110.7620],
@@ -4009,6 +4031,15 @@ const ALL_STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colora
   'North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina',
   'South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia',
   'Wisconsin','Wyoming'];
+
+/* Strips a trailing bracketed note from a park name before the COORDS lookup,
+   so renaming "X (Under Construction)" to "X" when it opens can't drop its pin. */
+function coordsKey(name){ return name.replace(/\s*\([^)]*\)\s*$/, '').trim(); }
+function coordsFor(name){
+  const c = COORDS[coordsKey(name)] || COORDS[name] || null;
+  if (!c) console.warn('No COORDS entry for park "' + name + '": it is left off the map and road trips.');
+  return c;
+}
 
 const PARKS = [];
 (function buildParks(){
@@ -4063,7 +4094,7 @@ const PARKS = [];
         isNew: row.dataset.new === 'true',
         isLoam: row.dataset.loam === 'true',
         url: link ? link.getAttribute('href') : null,
-        coords: COORDS[name] || null,
+        coords: coordsFor(name),
         row, sec
       });
     });
