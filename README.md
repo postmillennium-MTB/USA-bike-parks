@@ -16,15 +16,60 @@ Last update: December 2026.
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (Spike map, Summit crown, Classic) |
 | Scope | Lift-access, downhill-oriented riding only (pump tracks, skills parks and shuttle-only operations are excluded) |
-| File size | ~915 KB (most of it inlined Leaflet, the state-boundary data and the ~177 KB US + Canada highway network) |
+| File size | ~925 KB (most of it inlined Leaflet, the state-boundary data and the ~177 KB US + Canada highway network) |
 
 Maintainer conventions — how to add, close and retire parks, the scope rule, the
-contrast standard and the shared Mountain chart — live in `CLAUDE.md`. The Canadian
-twin (`postmillennium-MTB/Canada-mtb-parks`) shares the build standard but not the
-data schema; its README is `README.md` as well.
+contrast standard and the shared Mountain chart — live in `CLAUDE.md`. This is one of
+four sister guides (USA, Canada, New Zealand, Europe); what they share, and how to keep it
+in step, is under "Sister guides" below.
 
 This file is the running log of changes, newest sections near the bottom of
 "What changed".
+
+---
+
+## Sister guides
+
+This guide is one of four PMR lift-served bike park guides. Each one is its own repo
+with its own single `index.html`, and each links to the other three from the
+"Other bike parks:" flag row under its title.
+
+| Guide | Repo | Live page |
+|---|---|---|
+| USA | `postmillennium-MTB/USA-bike-parks` | postmillenniumrenaissance.com/parks-us/ |
+| Canada | `postmillennium-MTB/Canada-mtb-parks` | postmillenniumrenaissance.com/parks-ca/ |
+| New Zealand | `postmillennium-MTB/kiwi` | postmillenniumrenaissance.com/kiwi/ |
+| Europe | `postmillennium-MTB/euro` | postmillenniumrenaissance.com/euro/ |
+
+Nothing is shared at runtime. These blocks are copied into every guide and must stay
+identical:
+
+- **Mountain tab, Spike map and Summit crown:** everything between
+  `MOUNTAIN TAB STYLES (shared)` and `END MOUNTAIN TAB STYLES`. Each guide sets its own
+  frames, colours, groups and data hooks in the `var MV = {...}` object just above the
+  block, never inside it.
+- **Classic peak chart:** `function renderPeakChart`. Each guide only supplies the items.
+- **"Other bike parks:" flag row:** the styles between `SISTER GUIDES ROW STYLES (shared)`
+  and `END SISTER GUIDES ROW STYLES`, and the markup between `SISTER GUIDES ROW (shared)`
+  and `END SISTER GUIDES ROW`. Each guide sets the five `--sg-*` colours and hides its own
+  flag outside the block. The flags are drawn inline, so they need no image files.
+- **`tools/check-shared.py`**, the script that compares all of the above.
+
+The rule: change a shared block in all four guides or in none. After a change, run
+`python3 -I tools/check-shared.py` from any one repo with the other three cloned next to
+it, or add `--github` to compare what is on GitHub. It prints OK for each block or shows
+the lines that drifted. A new feature that every guide should get belongs in a shared
+block, with the per-guide settings kept outside it.
+
+The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
+folders are identical: `install-road-network.py` writes the same `NA_ROADS` road network
+into both pages, and `sync-other-parks.js` copies each country's parks into the other
+guide's road trips.
+
+**Possible later move:** keep one master copy of each shared block and have a small
+script copy it into the four pages before upload. That ends the hand copying, but it adds
+a build step to a workflow that today is "replace `index.html` in GitHub's web UI". Not
+done yet; until then the drift check is the safeguard.
 
 ---
 
@@ -96,7 +141,8 @@ The same cable-car icon is reused above the state list itself (a small
 Moved from its own bar into a small card next to the Two Wheeled Wanderer
 credit, right under the header — same "riding north of the border?" text,
 now with no subtext (the "28 lift-served parks..." line was removed per your
-request). Click it to go to the Canadian tool.
+request). Click it to go to the Canadian tool. (Replaced in December 2026 by the
+"Other bike parks:" flag row; see the last entry below.)
 
 ### 7. "Add Five" on the Mountain tab
 Sits between "Surprise me" and "Clear." Adds five more random parks to
@@ -770,6 +816,17 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
 - Built from the Europe guide's version; the same code block runs in the Canada and New
   Zealand guides (see `CLAUDE.md`).
 
+### "Other bike parks:" flag row and a shared-code check (December 2026)
+
+- **Flag row.** "Riding north of the border?" is replaced by "Other bike parks:" with
+  Canada, Europe and New Zealand flags, each linking to that guide's PMR page. The same
+  row is in all four guides (each hides its own flag). The flags are drawn inline, so
+  they show on Windows, where the old emoji flag showed as two letters.
+- **Drift check.** `tools/check-shared.py` compares the blocks the four guides share
+  (Mountain tab, Classic chart, flag row) and reports any copy that drifted. The New
+  Zealand and Europe Mountain code had drifted and was brought back in line. See
+  "Sister guides" above.
+
 ## How the data flows
 
 The state/park list in the HTML (`<div class="state-section" data-state="...">`)
@@ -812,7 +869,7 @@ elevations and topped the Stats ranking; both now carry a real "Vertical Drop" s
 ### Four parks are excluded from Stats/Mountain (correctly)
 These publish no vertical-drop figure that reads as a single run's drop, and are
 deliberately left out of the ranked views rather than having a number invented for
-them. This is disclosed on-page ("X of 97 parks ranked · N publish no vertical drop and
+them. This is disclosed on-page ("X of 99 parks ranked · N publish no vertical drop and
 are left out rather than guessed at"):
 
 - Saddleback Bike Park (ME) — the resort quotes only combined total vertical
@@ -835,12 +892,11 @@ ranked views.
 index.html
 ├── <style>
 │   ├── Leaflet + MarkerCluster CSS (inlined, ~16KB)
-│   └── existing theme system + new CSS (centering, credit-row/ca-credit,
+│   └── existing theme system + new CSS (centering, credit-row + shared flag row,
 │       tabs, map, stats, mountain, park-links-row/map link, reset button,
 │       note, section head)
-├── <header> — wrapped in .wrap for centering; credit-row added
-│              (Two Wheeled Wanderer + "Riding north of the border?" side
-│              by side); otherwise unchanged
+├── <header> — wrapped in .wrap for centering; credit-row holds the
+│              shared "Other bike parks:" flag row; otherwise unchanged
 ├── legend, pie bar/panel — wrapped in .wrap
 ├── filter bar — reset button added
 ├── view-section — Map / Stats / Mountain tabs + no-parks note
@@ -855,9 +911,10 @@ index.html
         addFiveMtn), renderNoParkNote, resetAll, pie-click handlers
 ```
 
-File size: ~596KB (it was 162KB before the map was added — the increase is the
+File size: ~925 KB (it was 162KB before the map was added — the increase is the
 inlined Leaflet + MarkerCluster libraries, which keep the map single-file and
-dependency-free, plus the baked-in US state-boundary data and the two texture masks).
+dependency-free, plus the baked-in US state-boundary data, the two texture masks and the
+US + Canada road network).
 
 Later additions to the file: `US_STATES_GEO` (state polygons, replacing the raster tile
 map), the shared `renderPeakChart` block, the `.texture` / `.texture-2` layers and their
