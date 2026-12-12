@@ -14,9 +14,9 @@ Last update: December 2026.
 | Parks | 99 across 30 states: 95 open, 3 coming (announced / under construction), 1 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
-| Views | Map (with road-trip mode), Stats, Mountain |
+| Views | Map (with road-trip mode), Stats, Mountain (Spike map, Summit crown, Classic) |
 | Scope | Lift-access, downhill-oriented riding only (pump tracks, skills parks and shuttle-only operations are excluded) |
-| File size | ~885 KB (most of it inlined Leaflet, the state-boundary data and the ~177 KB US + Canada highway network) |
+| File size | ~915 KB (most of it inlined Leaflet, the state-boundary data and the ~177 KB US + Canada highway network) |
 
 Maintainer conventions — how to add, close and retire parks, the scope rule, the
 contrast standard and the shared Mountain chart — live in `CLAUDE.md`. The Canadian
@@ -752,6 +752,23 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
   Trails at Mena.
 - **Link to the Canada guide** in the footer, to its PMR site page.
 - Current-state table above refreshed (counts, file size).
+
+### Mountain tab: Spike map and Summit crown (December 2026)
+
+- **Spike map is now the default Mountain view.** A tilted map of the country with a
+  spike rising from each park; spike height is the park's vertical drop, coloured by
+  region. Frame buttons switch between Lower 48 (default), The West, The East and
+  Alaska, and a Tilt slider changes the angle. Tap a spike to see the park, then
+  "Open park in the list" jumps to its row.
+- **Summit crown** (Style setting): a ring of peaks, one per park, grouped by region
+  west to east (Alaska, Pacific Coast, Mountain West, Midwest, South, Northeast), or
+  sorted tallest first. Tap a peak to show its park in the middle.
+- **Classic** keeps the original pick-your-parks skyline exactly as it was.
+- Both new views show the 95 of 99 parks that publish a vertical drop (a + marks a
+  published minimum), all on one scale, and they follow the search box and filter
+  buttons. The style choice is remembered on the device.
+- Built from the Europe guide's version; the same code block runs in the Canada and New
+  Zealand guides (see `CLAUDE.md`).
 
 ## How the data flows
 
