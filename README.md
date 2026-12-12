@@ -15,7 +15,7 @@ Last update: December 2026.
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (Spike map, Summit crown, Classic) |
-| Scope | Lift-access, downhill-oriented riding only (pump tracks, skills parks and shuttle-only operations are excluded) |
+| Scope | Lift-access, downhill-oriented riding only: a chairlift, gondola or funicular carries bikes up to dedicated downhill trails (pump tracks, skills parks and shuttle-only operations are excluded) |
 | File size | ~925 KB (most of it inlined Leaflet, the state-boundary data and the ~177 KB US + Canada highway network) |
 
 Maintainer conventions — how to add, close and retire parks, the scope rule, the
@@ -60,6 +60,13 @@ The rule: change a shared block in all four guides or in none. After a change, r
 it, or add `--github` to compare what is on GitHub. It prints OK for each block or shows
 the lines that drifted. A new feature that every guide should get belongs in a shared
 block, with the per-guide settings kept outside it.
+
+**Same inclusion rule in all four.** A park is in when a lift carries bikes up to
+dedicated downhill trails: a chairlift, gondola, cable car or funicular. Canada and Europe
+also list a few drag-lift parks, marked with the Surface Lift badge. Shuttle-only riding,
+pump tracks and skills parks are out, whatever the operator calls them. Each guide states
+the rule on the page (USA and Canada in the footer, in French too in Canada; New Zealand
+and Europe in the note above the map), so a change to the rule goes into all four.
 
 The USA and Canada guides also share the cross-border road-trip data. Their `tools/`
 folders are identical: `install-road-network.py` writes the same `NA_ROADS` road network
@@ -826,6 +833,16 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
   (Mountain tab, Classic chart, flag row) and reports any copy that drifted. The New
   Zealand and Europe Mountain code had drifted and was brought back in line. See
   "Sister guides" above.
+
+### Funiculars named in the inclusion rule (December 2026)
+
+- **"What counts?"** The footer now reads "Inclusion requires chairlift, gondola or
+  funicular access for bikes, with dedicated downhill trails to ride back down;
+  shuttle-only parks excluded." Funiculars already counted in practice (Johnstown's
+  Inclined Plane Trails); the rule now says so. The same wording is in the Canada guide
+  (in French too), and the New Zealand and Europe guides say the same above their maps.
+  No park was left out of this guide because its lift is a funicular, so the park list is
+  unchanged.
 
 ## How the data flows
 
