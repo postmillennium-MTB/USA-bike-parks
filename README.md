@@ -808,6 +808,7 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
 
 ### Mountain tab: Spike map and Summit crown (December 2026)
 
+- **Spike map zoom.** Zoom with a pinch, the + and − buttons or Ctrl + scroll; once zoomed, drag to move around. Zoomed in, the spikes keep their size and spread apart, so a crowded cluster can be told apart. The same zoom code runs in all four guides.
 - **Spike map is now the default Mountain view.** A tilted map of the country with a
   spike rising from each park; spike height is the park's vertical drop, coloured by
   region. Frame buttons switch between Lower 48 (default), The West, The East and
