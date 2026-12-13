@@ -16,7 +16,7 @@ Last update: December 2026.
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (Spike map, Summit crown, Classic) |
 | Scope | Lift-access, downhill-oriented riding only: a chairlift, gondola or funicular carries bikes up to dedicated downhill trails (pump tracks, skills parks and shuttle-only operations are excluded) |
-| File size | ~925 KB (most of it inlined Leaflet, the state-boundary data and the ~177 KB US + Canada highway network) |
+| File size | ~1 MB (most of it inlined Leaflet, the ~75 KB of state flags, the state-boundary data and the ~177 KB US + Canada highway network) |
 
 Maintainer conventions — how to add, close and retire parks, the scope rule, the
 contrast standard and the shared Mountain chart — live in `CLAUDE.md`. This is one of
@@ -844,6 +844,21 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
   (in French too), and the New Zealand and Europe guides say the same above their maps.
   No park was left out of this guide because its lift is a funicular, so the park list is
   unchanged.
+
+### State flags on the park cards (December 2026)
+
+- Each park card now shows its state's flag in the bottom-right corner, next to the
+  website and Map links, 36 px tall to match the country badges in the Europe guide.
+- The flags are the current official ones from Wikimedia Commons ("Flag of <State>.svg";
+  Minnesota and Utah show their 2024 flags), shrunk to 96 px tall WebP images and stored
+  inside the page in `STATE_FLAGS` (just after `ALL_STATES`), one per state,
+  so the page still makes no outside requests. They add about 75 KB.
+- Many state flags are a seal on a blue field. At card size they read as "blue flag with a
+  seal" and look alike: Idaho, Maine, Michigan, New Hampshire, New York, North Dakota,
+  Pennsylvania, Vermont and Virginia. The state name is in each flag's tooltip and in the
+  section heading above the cards.
+- A park in a state with no flag entry simply shows no flag; add the state to
+  `STATE_FLAGS` when the first park there is added.
 
 ## How the data flows
 
