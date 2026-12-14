@@ -97,6 +97,11 @@ not git. That means:
 
 ## Where things live
 
+**Park slugs and links into the guide.** Each park gets a slug from its name at load
+(`assignSlugs()` in CARD BUTTONS; the state code is added if two parks share a name). The PMR
+page forwards only the `#hash` to the iframe, so card links are `#park=<slug>` (`applyHash()`).
+Slugs are public link targets and the Favorites keys: renaming a park changes its link.
+
 Unlike the sibling Canada repo, park data here is **not** a JS array — it's
 authored directly in the HTML as `.park-row` blocks inside `.state-section`
 containers (search for `data-state="` to find a state, `class="park-row"`

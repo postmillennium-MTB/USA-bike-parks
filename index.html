@@ -1042,6 +1042,24 @@ main{padding:12px 12px 48px;max-width:1400px;margin:0 auto}
 .park-link:hover{color:var(--warn)}
 .park-links-row{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}
 .park-link.in-row{margin-top:0}
+/* Card buttons: favorite / share / copy, the same three the Patent Atlas and the other PMR park
+   guides carry. They sit in the links row beside the website and Map links. */
+.card-actions{display:flex;gap:4px;flex:0 0 auto}
+.card-icon-btn{width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--edge);background:transparent;color:var(--chalk-dim);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.card-icon-btn:hover{color:var(--warn);border-color:var(--warn)}
+.card-icon-btn:focus-visible{outline:2px solid var(--warn);outline-offset:2px}
+.card-icon-btn svg{width:15px;height:15px;pointer-events:none}
+.card-icon-btn.is-fav{color:var(--warn);border-color:var(--warn)}
+.card-icon-btn.copied{color:var(--sky);background:var(--warn);border-color:var(--warn)}
+@keyframes heartPop{0%{transform:scale(1)}35%{transform:scale(1.3)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.card-fav-btn.fav-pop svg{animation:heartPop .35s ease}
+@media(pointer:coarse){.card-icon-btn{width:40px;height:40px}}
+@media print{.card-actions{display:none}}
+.filter-btn[data-filter="fav"]{display:inline-flex;align-items:center;gap:4px}
+.filter-btn[data-filter="fav"][hidden]{display:none}
+.filter-btn[data-filter="fav"] svg{width:12px;height:12px}
+.filter-btn.fav-in{animation:heartPop .45s ease}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .park-map-link{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 .park-map-link svg{width:13px;height:13px;flex:0 0 auto}
 /* state flag in the bottom-right corner of each card, 36 px tall like the Europe guide's badges (see STATE FLAGS) */
@@ -1537,7 +1555,7 @@ body.theme-142{--trip-loam:#49b02e}
   <div class="header-corner">
     <div class="corner-links">
       <div class="share-wrap">
-        <button type="button" class="pmr-link share-btn" id="share-btn" aria-label="Share this guide"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
+        <button type="button" class="pmr-link share-btn" id="share-btn" aria-label="Share this guide"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg></button>
         <div class="share-status" id="share-status" role="status" aria-live="polite" hidden></div>
       </div>
       <a class="pmr-link" href="https://www.postmillenniumrenaissance.com/" target="_blank">PMR MTB &#8599;</a>
@@ -1600,6 +1618,8 @@ body.theme-142{--trip-loam:#49b02e}
     <button class="filter-btn" data-filter="new">New 2022–26</button>
     <button class="filter-btn" data-filter="open">Open</button>
     <button class="filter-btn" data-filter="loam">&#127807; Loam Pass</button>
+    <button class="filter-btn" data-filter="fav" id="fav-filter-btn" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>Favorites</span> <span id="fav-filter-count"></span></button>
+    <span class="visually-hidden" id="park-action-status" role="status" aria-live="polite"></span>
     <button class="filter-reset" id="resetBtn" onclick="resetAll()" title="Clear filters, search and selections" aria-label="Reset filters">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       <span class="reset-label">Reset</span></button>
@@ -3804,6 +3824,13 @@ document.querySelectorAll('.park-row-head').forEach(head => {
   });
 });
 
+// ── FAVORITES (card buttons) ─────────────────────────────────────────────────
+/* Saved parks, kept in this browser only (localStorage, by park slug; see CARD BUTTONS).
+   Declared here because applyFilters, just below, reads it. */
+const FAV_STORAGE_KEY = 'pmr-us-parks-favorites';
+let favorites = new Set();
+try { favorites = new Set(JSON.parse(localStorage.getItem(FAV_STORAGE_KEY) || '[]')); } catch (e) { favorites = new Set(); }
+
 // ── FILTER / SEARCH ──────────────────────────────────────────────────────────
 const filterBtns = document.querySelectorAll('.filter-btn');
 const searchInput = document.getElementById('search');
@@ -3822,7 +3849,7 @@ function applyFilters() {
       const isLoam = row.dataset.loam === 'true';
       const text = row.textContent.toLowerCase();
       const state = sec.dataset.state?.toLowerCase() || '';
-      const fm = af==='all'||(af==='new'&&isNew)||(af==='open'&&status==='open')||(af==='loam'&&isLoam);
+      const fm = af==='all'||(af==='new'&&isNew)||(af==='open'&&status==='open')||(af==='loam'&&isLoam)||(af==='fav'&&favorites.has(row.dataset.slug));
       const sm = !q || text.includes(q) || state.includes(q);
       const show = fm && sm;
       row.classList.toggle('hidden', !show);
@@ -6639,6 +6666,147 @@ canvas.addEventListener('pointerup', e => {
 });
 
 /* Keep the pie in sync if a theme changes while it's open */
+/* ══════════════════════════════════════════════════════════════════════════
+   CARD BUTTONS — favorite / share / copy
+   The same three buttons as the Patent Atlas and the other PMR park guides, added to each
+   park's links row. Every park gets a slug from its name (state code added if two share a
+   name); share links are the PMR page with #park=<slug>, because the PMR page is an iframe
+   wrapper that passes on the #hash but not the ?query. Slugs are public link targets and the
+   Favorites keys, so renaming a park changes its link.
+   ══════════════════════════════════════════════════════════════════════════ */
+const ICON_HEART_PLUS = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-plus" aria-hidden="true" focusable="false"><path d="m14.479 19.374-.971.939a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5a5.2 5.2 0 0 1-.219 1.49"/><path d="M15 15h6"/><path d="M18 12v6"/></svg>';
+const ICON_HEART_FILLED = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>';
+const ICON_SEND = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send" aria-hidden="true" focusable="false"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></svg>';
+const ICON_COPY = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+function parkSlugify(t){
+  return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/&/g, ' and ').replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+(function assignSlugs(){
+  const seen = {};
+  PARKS.forEach(p => { const b = parkSlugify(p.name); seen[b] = (seen[b] || 0) + 1; });
+  const used = new Set();
+  PARKS.forEach(p => {
+    let sl = parkSlugify(p.name);
+    if (seen[sl] > 1) sl += '-' + parkSlugify(p.state || '');
+    let n = 2, base = sl;
+    while (used.has(sl)) sl = base + '-' + (n++);
+    used.add(sl);
+    p.slug = sl;
+    p.row.dataset.slug = sl;
+  });
+})();
+function saveFavorites(){ try { localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...favorites])); } catch (e){ /* storage blocked: favorites last this visit */ } }
+function favCount(){ return PARKS.filter(p => favorites.has(p.slug)).length; }
+function cardShareUrl(slug){ return SHARE.url + '#park=' + encodeURIComponent(slug); }
+function rowStat(row, re){
+  const it = [...row.querySelectorAll('.ps-item')].find(i => re.test(i.querySelector('.ps-label')?.textContent || ''));
+  return it ? (it.querySelector('.ps-value')?.textContent || '').trim() : '';
+}
+function cardCopyText(p){
+  const parts = [p.name + ', ' + (p.row.querySelector('.park-location')?.textContent || '').trim().replace(/\.$/, '') + '.'];
+  const v = rowStat(p.row, /vertical/i), m = rowStat(p.row, /^trail miles$/i), t = rowStat(p.row, /^trails$/i);
+  if (v) parts.push('Vertical drop: ' + v + '.');
+  if (m) parts.push('Trail miles: ' + m + '.');
+  else if (t) parts.push('Trails: ' + t + '.');
+  parts.push('From the ' + SHARE.title + ' guide: ' + cardShareUrl(p.slug));
+  return parts.join(' ');
+}
+function favButtonHtml(fav, slug){
+  const lbl = fav ? 'Remove from favorites' : 'Add to favorites';
+  return `<button type="button" class="card-icon-btn card-fav-btn${fav ? ' is-fav' : ''}" data-act="fav" data-slug="${slug}" aria-pressed="${fav}" aria-label="${lbl}" title="${lbl}">${fav ? ICON_HEART_FILLED : ICON_HEART_PLUS}</button>`;
+}
+function injectCardActions(){
+  PARKS.forEach(p => {
+    const details = p.row.querySelector('.park-details');
+    if (!details) return;
+    let row = details.querySelector('.park-links-row');
+    if (!row){
+      row = document.createElement('div');
+      row.className = 'park-links-row';
+      const orig = details.querySelector('.park-link');
+      if (orig){ orig.classList.add('in-row'); row.appendChild(orig); }
+      details.appendChild(row);
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'card-actions';
+    wrap.innerHTML = favButtonHtml(favorites.has(p.slug), p.slug)
+      + `<button type="button" class="card-icon-btn card-share-btn" data-act="share" data-slug="${p.slug}" aria-label="Copy a link to this park" title="Copy a link to this park">${ICON_SEND}</button>`
+      + `<button type="button" class="card-icon-btn card-copy-btn" data-act="copy" data-slug="${p.slug}" aria-label="Copy this park's details" title="Copy this park's details">${ICON_COPY}</button>`;
+    const flag = row.querySelector('.card-flag');
+    row.insertBefore(wrap, flag || null);   /* the flag stays in the corner */
+  });
+}
+/* The Favorites filter button: hidden until a park is saved. */
+function renderFavFilter(animate){
+  const btn = document.getElementById('fav-filter-btn');
+  const n = favCount(), wasHidden = btn.hidden;
+  btn.hidden = !n;
+  document.getElementById('fav-filter-count').textContent = n ? String(n) : '';
+  if (!n && btn.classList.contains('active')){   /* last favorite removed while filtering: back to All */
+    filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+  }
+  if (animate && wasHidden && n){ btn.classList.remove('fav-in'); void btn.offsetWidth; btn.classList.add('fav-in'); }
+}
+function toggleFav(slug, btn){
+  const nowFav = !favorites.has(slug);
+  if (nowFav) favorites.add(slug); else favorites.delete(slug);
+  saveFavorites();
+  renderFavFilter(nowFav);
+  const lbl = nowFav ? 'Remove from favorites' : 'Add to favorites';
+  btn.innerHTML = nowFav ? ICON_HEART_FILLED : ICON_HEART_PLUS;
+  btn.classList.toggle('is-fav', nowFav);
+  btn.setAttribute('aria-pressed', String(nowFav));
+  btn.setAttribute('aria-label', lbl);
+  btn.title = lbl;
+  btn.classList.remove('fav-pop'); void btn.offsetWidth; btn.classList.add('fav-pop');
+  const af = document.querySelector('.filter-btn.active')?.dataset.filter;
+  if (af === 'fav' || !favCount()) applyFilters();
+}
+async function copyText(text){
+  try { if (navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); return true; } } catch (e){}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    if (ok) return true;
+  } catch (e){}
+  try { window.prompt(SHARE.manual, text); } catch (e){}   /* copying blocked: show it to copy by hand */
+  return false;
+}
+async function copyFromCard(btn, text, msg){
+  if (!(await copyText(text))) return;
+  btn.classList.add('copied');
+  setTimeout(() => btn.classList.remove('copied'), 1600);
+  const live = document.getElementById('park-action-status');
+  live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 50);
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.card-icon-btn');
+  if (!btn) return;
+  e.stopPropagation();
+  const p = PARKS.find(x => x.slug === btn.dataset.slug);
+  if (!p) return;
+  if (btn.dataset.act === 'fav') toggleFav(p.slug, btn);
+  else if (btn.dataset.act === 'share') copyFromCard(btn, cardShareUrl(p.slug), 'Link copied');
+  else if (btn.dataset.act === 'copy') copyFromCard(btn, cardCopyText(p), 'Park details copied');
+});
+/* #park=<slug> opens that park in the list, read on load and whenever the hash changes. */
+function applyHash(){
+  let h = '';
+  try { h = decodeURIComponent((window.location.hash || '').slice(1)); } catch (e){ return; }
+  const slug = new URLSearchParams(h).get('park');
+  const p = slug && PARKS.find(x => x.slug === slug);
+  if (!p) return;
+  filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+  searchInput.value = '';
+  applyFilters();
+  jumpToPark(p.id);
+}
+window.addEventListener('hashchange', applyHash);
+
 /* ══════ SHARE — the phone's own share sheet where the browser has one, otherwise copy the link.
    Shares the guide's public page on postmillenniumrenaissance.com, not the github.io copy.
    Inside an iframe without allow="web-share" the share sheet is refused, so it falls back to
@@ -6691,6 +6859,9 @@ renderNoParkNote();
 renderMtnPicker();
 injectMapLinks();
 injectStateFlags();
+injectCardActions();
+renderFavFilter();
+setTimeout(applyHash, 200);   /* #park=… once the page has its full height (set before the map starts, so a map error can't stop it) */
 toggleView('map');
 </script>
 <div class="pmr-license"><p>&copy; 2026 Post Millennium Renaissance &middot; <a href="https://www.postmillenniumrenaissance.com/" target="_top">postmillenniumrenaissance.com</a> &middot; Free for noncommercial use under <a href="https://polyformproject.org/licenses/noncommercial/1.0.0/" target="_blank" rel="noopener noreferrer">PolyForm Noncommercial 1.0.0</a>. Source studies remain the property of their authors.</p></div>

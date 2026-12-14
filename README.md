@@ -174,6 +174,15 @@ real per-park trail-map URLs like the Canadian cards, send them over (or
 point me at where to find them) and I'll wire those in instead — it's a
 small change once the data exists.
 
+### 8a. Favorite, share and copy buttons on every park card (December 2026)
+Each card's links row now has the same three buttons as the Patent Atlas and
+the other PMR park guides: a heart that saves the park to Favorites (kept in
+this browser only, under `pmr-us-parks-favorites`), share (copies a link that
+opens the guide at that park, `#park=<slug>`) and copy (the park's name, town,
+vertical drop and trail miles, with the link). Once a park is saved, a
+**Favorites** filter button appears beside the others. On a phone the buttons
+show when the card is opened, like the website and Map links.
+
 ### 9. Not changed
 Per your instruction, no mountain/skyline graphic sits behind the hero title
 block ("LIFT-SERVED BIKE PARKS IN THE USA / Chairlift & gondola-served
