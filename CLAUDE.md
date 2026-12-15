@@ -161,6 +161,7 @@ which is just what the `Season` stat already says).
   "Reopens" stat, and write a one-line `.park-note` explaining why and
   when it's expected back. If the closure looks permanent, say so plainly
   in the note instead of implying a reopening that isn't real.
+- **Standing exception: Snow King Mountain (Jackson, WY)** stays on the list although its lifts don't carry bikes (its own biking page says so). Jon's reason: the 2020–2021 master plan approvals included a proposed lift-served bike park that was never built. The card's note says this. Don't remove it or flag it as out of scope; revisit only if Jon says so.
 - Keep closed parks in the list rather than deleting them — the row's own
   dimmed styling (`.park-row.closed`, ~65% opacity) already exists so a
   closed park stays visible as historical/reference context without
