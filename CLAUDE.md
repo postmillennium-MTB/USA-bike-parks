@@ -154,22 +154,30 @@ tool, or periodically on your own initiative, check both directions:
 wildfire/flood, or ownership-transition reasons — not normal off-season,
 which is just what the `Season` stat already says).
 **Permanent closures** (the resort shut the bike operation down for good).
-- The exact pattern already exists — use it as-is, don't invent a new one.
-  Mirror the Telluride Bike Park row (search `Telluride Bike Park`):
+- The exact pattern already exists — use it as-is, don't invent a new one
+  (`git show 941ff28` is a worked example, Marquette closed for 2026):
   add the `closed` class to `.park-row` (`class="park-row closed"`), set
-  `data-status="closed"`, swap the tag pill to `tag-closed` "Closed," add
+  `data-status="closed"`, add the `tag-closed` "Closed" pill (its markup,
+  icon included, is in that commit), add
   a "Status" stat ("Closed 2026") and, if a return is expected, a
   "Reopens" stat, and write a one-line `.park-note` explaining why and
   when it's expected back. If the closure looks permanent, say so plainly
   in the note instead of implying a reopening that isn't real.
+- **When the closed season is over and a return is expected, the row goes back to
+  open** (set in November 2026 for Telluride and Powder Mountain, and applied to
+  Marquette in December 2026): drop the `closed` class, `data-status="closed"` and the
+  "Closed" pill, swap the Status/Reopens stats for "2026 Season: Closed (reason)" and
+  "Expected Return: 2027", and keep the note in the past tense. Telluride Bike Park
+  is the template for this state. Recheck these rows in spring, once the resorts
+  announce their summer opening dates.
 - **Standing exception: Snow King Mountain (Jackson, WY)** stays on the list although its lifts don't carry bikes (its own biking page says so). Jon's reason: the 2020–2021 master plan approvals included a proposed lift-served bike park that was never built. The card's note says this. Don't remove it or flag it as out of scope; revisit only if Jon says so.
 - Keep closed parks in the list rather than deleting them — the row's own
   dimmed styling (`.park-row.closed`, ~65% opacity) already exists so a
   closed park stays visible as historical/reference context without
   looking active. Removal is Jon's call, not a default.
-- Update the relevant `.state-header`'s `.state-count` (and
-  `.state-loam-count` if it changes) to match — these are hand-authored
-  counts, not auto-derived, so they drift silently if you forget.
+- Update the relevant `.state-header`'s `.state-count` to match when a park is added
+  or removed. It is hand-authored, not auto-derived, so it drifts silently if you
+  forget. (There is no per-state Loam count on the page any more.)
 - Cite the source in the commit message (same style as the Bluewood and
   Telluride commits), and update README.md's park-count language if the
   national total shifts enough to matter.
