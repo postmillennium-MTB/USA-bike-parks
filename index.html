@@ -951,6 +951,9 @@ header{--sg-bg:rgba(196,104,42,.13);--sg-border:rgba(196,104,42,.35);--sg-text:v
 .trip-results a:hover{color:var(--warn)}
 .tag-lift{background:var(--dirt);color:#fff}
 .tag-loam{background:var(--loam);color:#fff}
+/* Loam icon: Lucide "sprout" (lucide.dev, ISC License) */
+.tag-loam svg{width:11px;height:11px;vertical-align:-1px;margin-right:2px}
+.filter-btn .lucide-sprout{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 .tag-power{background:var(--power);color:#fff}
 .tag-power svg{width:11px;height:11px;vertical-align:-1px;margin-right:2px}
 .tag-metro{background:var(--metro);color:#fff}
@@ -1597,7 +1600,7 @@ body.theme-142{--trip-loam:#49b02e}
   <span class="legend-item"><span class="tag tag-lift">Lift</span> Chairlift / gondola</span>
   <span class="legend-item"><span class="tag tag-new">New</span> Opened 2022–26</span>
   <span class="legend-item"><span class="tag tag-closed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></svg>Closed</span> Temp. closed</span>
-  <span class="legend-item"><span class="tag tag-loam">&#127807; Loam</span> On Loam Pass</span>
+  <span class="legend-item"><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span> On Loam Pass</span>
   <span class="legend-item"><span class="tag tag-members">Members</span> Members only</span>
 </div></div>
 
@@ -1618,7 +1621,7 @@ body.theme-142{--trip-loam:#49b02e}
     <button class="filter-btn active" data-filter="all">All</button>
     <button class="filter-btn" data-filter="new">New 2022–26</button>
     <button class="filter-btn" data-filter="open">Open</button>
-    <button class="filter-btn" data-filter="loam">&#127807; Loam Pass</button>
+    <button class="filter-btn" data-filter="loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam Pass</button>
     <button class="filter-btn" data-filter="fav" id="fav-filter-btn" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>Favorites</span> <span id="fav-filter-count"></span></button>
     <span class="visually-hidden" id="park-action-status" role="status" aria-live="polite"></span>
     <button class="filter-reset" id="resetBtn" onclick="resetAll()" title="Clear filters, search and selections" aria-label="Reset filters">
@@ -1742,7 +1745,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,348 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -1758,7 +1761,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">294 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-new">New</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-new">New</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -1788,7 +1791,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,325 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -1943,7 +1946,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">500 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2116,7 +2119,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,000 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2148,7 +2151,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,482 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-metro" title="~1.5 hrs from Denver via I-70"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Denver</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-metro" title="~1.5 hrs from Denver via I-70"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Denver</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2164,7 +2167,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,650 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2243,7 +2246,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">419 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2273,7 +2276,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">3,400 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2321,7 +2324,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,555 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2353,7 +2356,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,800 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2382,7 +2385,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">475 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-metro" title="Under 3 hrs from Naperville, IL (2.5 hrs from Crystal Lake, IL)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Chicago</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-metro" title="Under 3 hrs from Naperville, IL (2.5 hrs from Crystal Lake, IL)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Chicago</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2411,7 +2414,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">415 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2427,7 +2430,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,050 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-new">New</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-new">New</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2443,7 +2446,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">6 downhill trails</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-new">New</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-new">New</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2518,7 +2521,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">507 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2550,7 +2553,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">~500 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-new">New</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-new">New</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2595,7 +2598,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">678 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2656,7 +2659,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">2,353 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2672,7 +2675,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,646 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2747,7 +2750,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">600 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-metro" title="90 min from Boston"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Boston</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-metro" title="90 min from Boston"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Boston</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2811,7 +2814,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">~1,200 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-new">New</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-new">New</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2827,7 +2830,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">525 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-new">New</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-new">New</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2886,7 +2889,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">2,066 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2918,7 +2921,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,992 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2947,7 +2950,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">734 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -2963,7 +2966,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">503 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3159,7 +3162,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,213 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-metro" title="~60–75 min from Portland, OR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Portland</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-metro" title="~60–75 min from Portland, OR"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Portland</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3175,7 +3178,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,361 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3221,7 +3224,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,072 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-metro" title="~90 min from Philadelphia/NYC"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Philly/NYC</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-metro" title="~90 min from Philadelphia/NYC"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Philly/NYC</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3296,7 +3299,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">351 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-power" title="On the MTB Power Pass"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>Power Pass</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-power" title="On the MTB Power Pass"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/></svg>Power Pass</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3357,7 +3360,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">2,147 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3405,7 +3408,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">728 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-metro" title="~35–40 min from Salt Lake City"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Salt Lake</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-metro" title="~35–40 min from Salt Lake City"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Salt Lake</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3437,7 +3440,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">2,494 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-new">New</span><span class="tag tag-metro" title="45 min from Salt Lake City"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Salt Lake</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-new">New</span><span class="tag tag-metro" title="45 min from Salt Lake City"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>Salt Lake</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3476,7 +3479,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,972 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3492,7 +3495,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">2,115 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3524,7 +3527,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">961 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3540,7 +3543,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">673 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3570,7 +3573,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">~500 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3586,7 +3589,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">816 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span><span class="tag tag-metro" title="~90 min from Washington, DC"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>DC</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span><span class="tag tag-metro" title="~90 min from Washington, DC"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-1a2 2 0 00-2-2H9a2 2 0 00-2 2v1"/><path d="M19 10h1a2 2 0 012 2v1"/><path d="M5 10H4a2 2 0 00-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>DC</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3686,7 +3689,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">~1,500 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3715,7 +3718,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">1,276 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
@@ -3747,7 +3750,7 @@ body.theme-142{--trip-loam:#49b02e}
             <span class="park-vert">2,200 ft</span>
           </div>
         </div>
-        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam">&#127807; Loam</span></div>
+        <div class="park-tags"><span class="tag tag-lift">Lift</span><span class="tag tag-loam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sprout" aria-hidden="true" focusable="false"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>Loam</span></div>
         <span class="park-expand-btn">&#9660;</span>
       </div>
       <div class="park-details">
