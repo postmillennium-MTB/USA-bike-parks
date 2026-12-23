@@ -1,11 +1,12 @@
 # LIFT ACCESS: the bike park property game
 
-An original property board game. 40 spaces, 22 bike parks. Two editions so far:
+An original property board game. 40 spaces and three editions:
 
 | Edition | Files |
 |---|---|
 | National mix | `lift-access-board-*` |
 | West (western states, plus Whistler) | `lift-access-west-board-*` |
+| East (eastern states, Mont-Sainte-Anne, and Farside in Illinois on the Free Parking corner) | `lift-access-east-board-*` |
 
 Each comes as `-20x20in.pdf` (send to a print shop: vector, no bleed), `-6000px.png` (300 dpi)
 and `.svg` (editable master). Rebuild all of them with `node board-game/build.js`.
@@ -13,9 +14,13 @@ and `.svg` (editable master). Rebuild all of them with `node board-game/build.js
 Park choices are in the `EDITIONS` list at the top of `build.js`; prices are in `COLORS`. Vertical drops, map
 positions and state park counts are read from the guide's `index.html`, so they aren't typed twice.
 
+Each board has 22 park properties (East adds Farside). Peak heights share one scale per board,
+set by that board's tallest park. A park with no published vertical drop shows none.
+
 Color order follows the number of open parks per state: green (most), then yellow, red, orange,
-pink, light blue, brown. Ties go to the state with more vertical. Dark blue is Whistler and
-Mammoth. Snow King is not counted: its lifts don't carry bikes.
+pink, light blue, brown. Ties go to the state with more vertical. Dark blue is the top two:
+Whistler and Mammoth, or Mont-Sainte-Anne and Killington in the East, where one color also mixes
+Mid-Atlantic states. Snow King is not counted: its lifts don't carry bikes.
 Fonts in `fonts/` are under the SIL
 Open Font License. Resort names belong to their owners: ask them before selling copies.
 
