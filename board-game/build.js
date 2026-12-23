@@ -37,7 +37,7 @@ const EDITIONS = [
     view:{ par:[29.5,45.5], lon0:-96, lat0:37.5, box:[345,590,1310,750] },
     states:{ brown:'NY', lblue:'VT', pink:'NH', orange:'ID', red:'CA', yellow:'UT', green:'CO' },
     parks:{ ...SHARED,
-      brown: [['Plattekill Bike Park',['PLATTEKILL']], ['Windham Mountain Bike Park',['WINDHAM','MOUNTAIN']]],
+      brown: [['Plattekill Bike Park',['PLATTEKILL']], ['Gore Mountain Bike Park',['GORE','MOUNTAIN']]],
       lblue: [['Mt. Snow Bike Park',['MT. SNOW']], ['Burke Mountain Bike Park',['BURKE','MOUNTAIN']], ['Killington Bike Park',['KILLINGTON']]],
       pink:  [['Cranmore Bike Park',['CRANMORE']], ['Loon Mountain Bike Park',['LOON','MOUNTAIN']], ['Highland Bike Park',['HIGHLAND']]] } },
   { file:'lift-access-west', west:true, badge:'WEST EDITION', labels:WEST_LABELS,
