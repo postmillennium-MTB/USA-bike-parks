@@ -654,6 +654,10 @@ required.
 
 Brighton (UT) now shows a Vertical Drop of 2,494 ft, sourced from Pinkbike's DH Bike Parks Guide, so it joins the Stats and Mountain views. The note flags that this exceeds the resort's 1,745 ft winter ski vertical. Excluded-from-rankings count: 5 → 4.
 
+*(Superseded December 2026: 2,494 ft matched Solitude's whole-mountain ski vertical, so Brighton now shows
+~1,200 ft, the rise of the Crest 6 lift from a third-party listing. Solitude changed from 2,494 ft to ~650 ft,
+the rise of its bike-haul lift.)*
+
 ---
 
 ### Footer wording unified with the Canada guide (October 2026)
@@ -927,9 +931,8 @@ are left out rather than guessed at"):
 - Bluewood Bike Park (Under Construction) (WA)
 - Snow King Mountain (WY) — explicitly "NO lift bike access currently"
 
-Brighton Bike Park (UT) was in this list until October 2026; it now carries 2,494 ft from
-Pinkbike's DH Bike Parks Guide (Jon's guide). That is more than the resort's own winter
-ski vertical (1,745 ft), so the card says to treat it as approximate.
+Brighton Bike Park (UT) was in this list until October 2026. Since December 2026 it carries
+~1,200 ft, the rise of the Crest 6 lift from a third-party listing, and the card says so.
 
 If any of these get a real vertical drop added later, they will automatically join the
 ranked views.
