@@ -5,62 +5,70 @@ const fs = require('fs'), path = require('path');
 const DIR = __dirname;
 const page = fs.readFileSync(path.join(DIR, '..', 'index.html'), 'utf8');
 
-/* ---------- data block: edit this to change the board ---------- */
-const GROUPS = {
-  brown:  { color:'#7A4A26', ink:'#FFF8EA', state:'New York',      abbr:'NY' },
-  lblue:  { color:'#9AD7F2', ink:'#14201B', state:'Vermont',       abbr:'VT' },
-  pink:   { color:'#C2307A', ink:'#FFFFFF', state:'New Hampshire', abbr:'NH' },
-  orange: { color:'#F08A24', ink:'#14201B', state:'Idaho',         abbr:'ID' },
-  red:    { color:'#C4262E', ink:'#FFFFFF', state:'California',    abbr:'CA' },
-  yellow: { color:'#F7CF1D', ink:'#14201B', state:'Utah',          abbr:'UT' },
-  green:  { color:'#17713F', ink:'#FFFFFF', state:'Colorado',      abbr:'CO' },
-  dblue:  { color:'#1D3A8F', ink:'#FFFFFF', state:'The Big Two',   abbr:''   },
+/* ---------- data block: edit this to change a board ---------- */
+const COLORS = {
+  brown:  { color:'#7A4A26', ink:'#FFF8EA', prices:[60,60] },
+  lblue:  { color:'#9AD7F2', ink:'#14201B', prices:[100,100,120] },
+  pink:   { color:'#C2307A', ink:'#FFFFFF', prices:[140,140,160] },
+  orange: { color:'#F08A24', ink:'#14201B', prices:[180,180,200] },
+  red:    { color:'#C4262E', ink:'#FFFFFF', prices:[220,220,240] },
+  yellow: { color:'#F7CF1D', ink:'#14201B', prices:[260,260,280] },
+  green:  { color:'#17713F', ink:'#FFFFFF', prices:[300,300,320] },
+  dblue:  { color:'#1D3A8F', ink:'#FFFFFF', prices:[350,400] },
 };
-// [group, name in the guide, lines on the tile, price]
-const P = (g, key, lines, price) => ({ type:'park', g, key, lines, price });
-// The 40 spaces in play order, starting at the bottom-right corner.
-const SPACES = [
-  { type:'corner', kind:'go' },
-  P('brown','Plattekill Bike Park',['PLATTEKILL'],60),
-  { type:'trail' },
-  P('brown','Windham Mountain Bike Park',['WINDHAM','MOUNTAIN'],60),
+const STATE_NAMES = { CA:'California', CO:'Colorado', ID:'Idaho', MT:'Montana', NH:'New Hampshire',
+  NM:'New Mexico', NY:'New York', OR:'Oregon', UT:'Utah', VT:'Vermont' };
+
+// Parks are [name in the guide, lines on the tile], cheapest first within a colour.
+const SHARED = {                            // same on every board that has the West's big four
+  orange: [['Schweitzer Mountain Bike Park',['SCHWEITZER']], ['Bald Mountain / Sun Valley',['SUN VALLEY','BALD MTN']], ['Silver Mountain Bike Park',['SILVER','MOUNTAIN']]],
+  red:    [['China Peak Bike Park',['CHINA PEAK']], ['Snow Summit Bike Park',['SNOW','SUMMIT']], ['Northstar Bike Park',['NORTHSTAR']]],
+  yellow: [['Brian Head Bike Park',['BRIAN HEAD']], ['Solitude Mountain Bike Park',['SOLITUDE']], ['Deer Valley Bike Park',['DEER','VALLEY']]],
+  green:  [['Keystone Bike Park',['KEYSTONE']], ['Snowmass Bike Park',['SNOWMASS']], ['Trestle Bike Park',['TRESTLE']]],
+  dblue:  [['Mammoth Mountain Bike Park',['MAMMOTH','MOUNTAIN']], ['Whistler Mountain Bike Park',['WHISTLER']]],
+};
+const EDITIONS = [
+  { file:'lift-access', west:false,
+    states:{ brown:'NY', lblue:'VT', pink:'NH', orange:'ID', red:'CA', yellow:'UT', green:'CO' },
+    parks:{ ...SHARED,
+      brown: [['Plattekill Bike Park',['PLATTEKILL']], ['Windham Mountain Bike Park',['WINDHAM','MOUNTAIN']]],
+      lblue: [['Mt. Snow Bike Park',['MT. SNOW']], ['Burke Mountain Bike Park',['BURKE','MOUNTAIN']], ['Killington Bike Park',['KILLINGTON']]],
+      pink:  [['Cranmore Bike Park',['CRANMORE']], ['Loon Mountain Bike Park',['LOON','MOUNTAIN']], ['Highland Bike Park',['HIGHLAND']]] } },
+  { file:'lift-access-west', west:true,
+    states:{ brown:'OR', lblue:'MT', pink:'NM', orange:'ID', red:'CA', yellow:'UT', green:'CO' },
+    parks:{ ...SHARED,
+      brown: [['Timberline Bike Park',['TIMBERLINE']], ['Mt. Bachelor Bike Park',['MT.','BACHELOR']]],
+      lblue: [['Discovery Bike Park',['DISCOVERY']], ['Big Sky Bike Park',['BIG SKY']], ['Whitefish Bike Park',['WHITEFISH']]],
+      pink:  [['Pajarito Bike Park',['PAJARITO']], ['Taos Ski Valley Bike Park',['TAOS','SKI VALLEY']], ['Angel Fire Bike Park',['ANGEL FIRE']]] } },
+];
+
+// The 40 spaces in play order from the bottom-right corner. A colour name is filled from the edition.
+const RING = [
+  { type:'corner', kind:'go' }, 'brown', { type:'trail' }, 'brown',
   { type:'tax', lines:['SEASON','PASS'], price:200, icon:'pass' },
   { type:'lift', lines:['THE','CHAIRLIFT'], icon:'chair' },
-  P('lblue','Mt. Snow Bike Park',['MT. SNOW'],100),
-  { type:'send' },
-  P('lblue','Burke Mountain Bike Park',['BURKE','MOUNTAIN'],100),
-  P('lblue','Killington Bike Park',['KILLINGTON'],120),
-  { type:'corner', kind:'patrol' },
-  P('pink','Cranmore Bike Park',['CRANMORE'],140),
-  { type:'util', lines:['E-BIKE','CHARGING'], icon:'bolt' },
-  P('pink','Loon Mountain Bike Park',['LOON','MOUNTAIN'],140),
-  P('pink','Highland Bike Park',['HIGHLAND'],160),
+  'lblue', { type:'send' }, 'lblue', 'lblue',
+  { type:'corner', kind:'patrol' }, 'pink', { type:'util', lines:['E-BIKE','CHARGING'], icon:'bolt' }, 'pink', 'pink',
   { type:'lift', lines:['THE','GONDOLA'], icon:'gondola' },
-  P('orange','Schweitzer Mountain Bike Park',['SCHWEITZER'],180),
-  { type:'trail' },
-  P('orange','Bald Mountain / Sun Valley',['SUN VALLEY','BALD MTN'],180),
-  P('orange','Silver Mountain Bike Park',['SILVER','MOUNTAIN'],200),
-  { type:'corner', kind:'tailgate' },
-  P('red','China Peak Bike Park',['CHINA PEAK'],220),
-  { type:'send' },
-  P('red','Snow Summit Bike Park',['SNOW','SUMMIT'],220),
-  P('red','Northstar Bike Park',['NORTHSTAR'],240),
+  'orange', { type:'trail' }, 'orange', 'orange',
+  { type:'corner', kind:'tailgate' }, 'red', { type:'send' }, 'red', 'red',
   { type:'lift', lines:['THE','T-BAR'], icon:'tbar' },
-  P('yellow','Brian Head Bike Park',['BRIAN HEAD'],260),
-  P('yellow','Solitude Mountain Bike Park',['SOLITUDE'],260),
-  { type:'util', lines:['BIKE','WASH'], icon:'drop' },
-  P('yellow','Deer Valley Bike Park',['DEER','VALLEY'],280),
-  { type:'corner', kind:'yardsale' },
-  P('green','Keystone Bike Park',['KEYSTONE'],300),
-  P('green','Snowmass Bike Park',['SNOWMASS'],300),
-  { type:'trail' },
-  P('green','Trestle Bike Park',['TRESTLE'],320),
+  'yellow', 'yellow', { type:'util', lines:['BIKE','WASH'], icon:'drop' }, 'yellow',
+  { type:'corner', kind:'yardsale' }, 'green', 'green', { type:'trail' }, 'green',
   { type:'lift', lines:['THE','FUNICULAR'], icon:'funi' },
-  { type:'send' },
-  P('dblue','Mammoth Mountain Bike Park',['MAMMOTH','MOUNTAIN'],350),
-  { type:'tax', lines:['CRACKED','CARBON'], price:100, icon:'crack' },
-  P('dblue','Whistler Mountain Bike Park',['WHISTLER'],400),
+  { type:'send' }, 'dblue', { type:'tax', lines:['CRACKED','CARBON'], price:100, icon:'crack' }, 'dblue',
 ];
+let GROUPS, SPACES;                          // set for each edition before drawing
+function setEdition(ed) {
+  GROUPS = Object.fromEntries(Object.entries(COLORS).map(([g, c]) =>
+    [g, { ...c, abbr:ed.states[g] || '', state:STATE_NAMES[ed.states[g]] || 'The Big Two' }]));
+  const next = {};
+  SPACES = RING.map(r => {
+    if (typeof r !== 'string') return { ...r };
+    const i = next[r] = (next[r] ?? -1) + 1, [key, lines] = ed.parks[r][i];
+    return { type:'park', g:r, key, lines, price:COLORS[r].prices[i] };
+  });
+}
 
 /* ---------- facts from the guide (never typed by hand) ---------- */
 function grab(name) {                      // a "const NAME = {...};" literal in index.html
@@ -77,7 +85,8 @@ function grab(name) {                      // a "const NAME = {...};" literal in
 }
 const COORDS = grab('COORDS'), STATES = grab('US_STATES_GEO'), CANADA = grab('CA_OUTLINE_GEO'),
       OTHER = grab('OTHER_PARKS');
-for (const s of SPACES.filter(s => s.type === 'park')) {
+function loadFacts() {
+ for (const s of SPACES.filter(s => s.type === 'park')) {
   if (s.key.startsWith('Whistler')) {
     const w = OTHER.parks.find(p => p.name.en === s.key);
     Object.assign(s, { vert:w.vertFt, vertText:w.vertFt.toLocaleString('en-US'), ll:w.coords, st:'BC' });
@@ -87,6 +96,7 @@ for (const s of SPACES.filter(s => s.type === 'park')) {
     const v = page.slice(at, at + 600).match(/class="park-vert">([^<]+) ft</)[1];
     Object.assign(s, { vert:+v.replace(/[^\d]/g, ''), vertText:v, ll:COORDS[s.key], st:GROUPS[s.g].abbr || 'CA' });
   }
+ }
 }
 
 /* ---------- drawing helpers ---------- */
@@ -180,7 +190,11 @@ function corner(kind, x, y, rot) {
   return o + '</g>';
 }
 
-/* ---------- ring of 40 spaces ---------- */
+/* ---------- one whole board ---------- */
+function drawBoard(ed) {
+setEdition(ed); loadFacts();
+
+/* ring of 40 spaces */
 let ring = '';
 SPACES.forEach((s, i) => {
   const side = Math.floor(i / 10), k = i % 10;
@@ -199,19 +213,22 @@ SPACES.forEach((s, i) => {
 
 /* ---------- centre: title, map, card decks, key ---------- */
 // Albers equal-area conic (lower 48)
-const R = Math.PI / 180, p1 = 29.5*R, p2 = 45.5*R, nn = (Math.sin(p1)+Math.sin(p2))/2,
-      cc = Math.cos(p1)**2 + 2*nn*Math.sin(p1), r0 = Math.sqrt(cc - 2*nn*Math.sin(37.5*R))/nn;
+const view = ed.west ? { par:[34,46], lon0:-113, lat0:41, box:[580,545,840,900] }
+                     : { par:[29.5,45.5], lon0:-96, lat0:37.5, box:[345,590,1310,750] };
+const R = Math.PI / 180, p1 = view.par[0]*R, p2 = view.par[1]*R, nn = (Math.sin(p1)+Math.sin(p2))/2,
+      cc = Math.cos(p1)**2 + 2*nn*Math.sin(p1), r0 = Math.sqrt(cc - 2*nn*Math.sin(view.lat0*R))/nn;
 const albers = (lon, lat) => {
-  const r = Math.sqrt(cc - 2*nn*Math.sin(lat*R))/nn, th = nn*(lon + 96)*R;
+  const r = Math.sqrt(cc - 2*nn*Math.sin(lat*R))/nn, th = nn*(lon - view.lon0)*R;
   return [r*Math.sin(th), -(r0 - r*Math.cos(th))];
 };
 const rings = geo => geo.type === 'Polygon' ? geo.coordinates : geo.coordinates.flat();
-const lower48 = STATES.features.filter(f => !['AK','HI','PR'].includes(f.id));
+const WEST = ['WA','OR','CA','NV','ID','MT','WY','UT','AZ','CO','NM'];
+const drawn = STATES.features.filter(f => ed.west ? WEST.includes(f.id) : !['AK','HI','PR'].includes(f.id));
 let bx = [1e9, 1e9, -1e9, -1e9];
 const stretch = ([x, y]) => { bx = [Math.min(bx[0],x), Math.min(bx[1],y), Math.max(bx[2],x), Math.max(bx[3],y)]; };
-lower48.forEach(f => rings(f.geometry).forEach(r => r.forEach(p => stretch(albers(...p)))));
+drawn.forEach(f => rings(f.geometry).forEach(r => r.forEach(p => stretch(albers(...p)))));
 const whist = SPACES[39].ll; stretch(albers(whist[1], whist[0] + .7));
-const BOXX = 345, BOXY = 590, BOXW = 1310, BOXH = 750;
+const [BOXX, BOXY, BOXW, BOXH] = view.box;
 const sc = Math.min(BOXW/(bx[2]-bx[0]), BOXH/(bx[3]-bx[1]));
 const ox = BOXX + (BOXW - (bx[2]-bx[0])*sc)/2, oy = BOXY + (BOXH - (bx[3]-bx[1])*sc)/2;
 const xy = (lon, lat) => { const [x, y] = albers(lon, lat); return [ox + (x-bx[0])*sc, oy + (y-bx[1])*sc]; };
@@ -239,12 +256,14 @@ mid += `<g clip-path="url(#midclip)" fill="none" stroke="#17713F" opacity=".17">
 mid += T(1000, 392, 'LIFT ACCESS', 142, { ls:8 });
 mid += `<path d="M560 417H1440" stroke="${INK}" stroke-width="5"/>`;
 mid += T(1000, 463, 'THE BIKE PARK PROPERTY GAME', 40, { ls:10 });
-mid += T(1000, 508, 'Chairlifts, gondolas and big verts. No shuttles.', 23, { body:1 });
+mid += ed.west
+  ? `<rect x="850" y="482" width="300" height="46" rx="23" fill="${INK}"/>` + T(1000, 516, 'WEST EDITION', 32, { fill:PAPER, ls:6 })
+  : T(1000, 508, 'Chairlifts, gondolas and big verts. No shuttles.', 23, { body:1 });
 
 mid += `<g mask="url(#fadeTop)"><g mask="url(#fadeRight)"><path d="${d(CANADA.geometry)}" fill="#E9E4D2" stroke="${INK}" stroke-width="1" opacity=".75"/></g></g>`;
 const stateColor = {};
 Object.values(GROUPS).forEach(g => { if (g.abbr) stateColor[g.abbr] = g.color; });
-lower48.forEach(f => {
+drawn.forEach(f => {
   const on = stateColor[f.id];
   mid += `<path d="${d(f.geometry)}" fill="${PAPER}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
   if (on) mid += `<path d="${d(f.geometry)}" fill="${on}" opacity=".45" stroke="${INK}" stroke-width="1.3"/>`;
@@ -267,20 +286,36 @@ pins.sort((a, b) => a.big - b.big).forEach(({ s, x, y, big }) => {
   const m = SPACES[37].ll, [mx, my] = xy(m[1], m[0]);
   mid += `<path d="M${n(mx-12)} ${n(my+8)}L${n(mx-72)} ${n(my+70)}" stroke="${INK}" stroke-width="2"/>` + T(mx - 76, my + 98, 'MAMMOTH', 30); }
 
+if (ed.west) [['WA',-120.2,47.3],['OR',-119.6,43.6],['CA',-121.3,37.6],['NV',-116.9,39.3],['ID',-115.2,44.9],['MT',-108.3,46.9],
+    ['WY',-107.6,43],['UT',-111.6,39],['AZ',-111.8,34.3],['CO',-103.8,38.6],['NM',-105.8,33.6]].forEach(([a, lon, lat]) => {
+  const [x, y] = xy(lon, lat); mid += T(x, y, a, 27, { ls:2, fill:stateColor[a] ? INK : '#6B7468' });
+});
+
 // colour key
-const KEY = [['green',14],['yellow',8],['red',8],['orange',6],['pink',6],['lblue',5],['brown',5]];
+const KEY = ['green','yellow','red','orange','pink','lblue','brown'];
 const parksPer = abbr => {          // open parks per state, counted from the guide
   const name = Object.values(GROUPS).find(g => g.abbr === abbr).state;
   const a = page.indexOf(`<div class="state-section" data-state="${name}"`);
   const b = page.indexOf('<div class="state-section"', a + 10);
   return (page.slice(a, b).match(/data-status="open"/g) || []).length;
 };
-mid += T(1000, 1384, 'PEAK HEIGHT ON EVERY TILE = VERTICAL DROP, ONE SCALE BOARD-WIDE', 22, { ls:3 });
-KEY.forEach(([g], i) => {
-  const x = 400 + i * 200, G = GROUPS[g], count = parksPer(G.abbr);
-  mid += `<rect x="${x-78}" y="1404" width="156" height="34" rx="5" fill="${G.color}" stroke="${INK}" stroke-width="2"/>`;
-  mid += T(x, 1430, G.state.toUpperCase(), 25, { fill:G.ink, ls:1 }) + T(x, 1461, count + ' PARKS', 19, { ls:2 });
-});
+const chip = (x, y, g) => {
+  const G = GROUPS[g];
+  return `<rect x="${x-78}" y="${y}" width="156" height="34" rx="5" fill="${G.color}" stroke="${INK}" stroke-width="2"/>` +
+    T(x, y + 26, G.state.toUpperCase(), 25, { fill:G.ink, ls:1 }) + T(x, y + 57, parksPer(G.abbr) + ' PARKS', 19, { ls:2 });
+};
+if (ed.west) {                               // key down the right, height scale down the left
+  mid += T(1575, 640, 'OPEN PARKS', 30, { ls:4 }) + T(1575, 672, 'BY STATE', 30, { ls:4 });
+  KEY.forEach((g, i) => { mid += chip(1575, 700 + i * 92, g); });
+  mid += T(425, 640, 'PEAK HEIGHT =', 30, { ls:3 }) + T(425, 672, 'VERTICAL DROP', 30, { ls:3 });
+  [[4949, 820, GROUPS.dblue.color, 'WHISTLER 4,949 FT'], [2500, 935, '#8FA58A', '2,500 FT'], [1000, 1025, '#8FA58A', '1,000 FT']].forEach(([v, base, col, label]) => {
+    mid += peak(425, base, v, col) + `<path d="M350 ${base}H500" stroke="${INK}" stroke-width="1.6"/>` + T(425, base + 30, label, 19, { ls:2 });
+  });
+  mid += T(425, 1102, 'ONE SCALE ON EVERY TILE', 19, { ls:2 });
+} else {
+  mid += T(1000, 1384, 'PEAK HEIGHT ON EVERY TILE = VERTICAL DROP, ONE SCALE BOARD-WIDE', 22, { ls:3 });
+  KEY.forEach((g, i) => { mid += chip(400 + i * 200, 1404, g); });
+}
 
 // card decks (3.5 x 2.25 in cards)
 const deck = (x, title, sub, col, ic) =>
@@ -298,28 +333,37 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOARD} ${BOA
 <clipPath id="midclip"><rect x="${C}" y="${C}" width="${BOARD-2*C}" height="${BOARD-2*C}"/></clipPath>
 <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <linearGradient id="gRight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<linearGradient id="gLeft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <mask id="fadeTop" maskUnits="userSpaceOnUse" x="0" y="0" width="${BOARD}" height="${BOARD}"><rect y="${BOXY-40}" width="${BOARD}" height="150" fill="url(#gTop)"/><rect y="${BOXY+110}" width="${BOARD}" height="${BOARD}" fill="#fff"/></mask>
-<mask id="fadeRight" maskUnits="userSpaceOnUse" x="0" y="0" width="${BOARD}" height="${BOARD}"><rect width="1500" height="${BOARD}" fill="#fff"/><rect x="1500" width="160" height="${BOARD}" fill="url(#gRight)"/></mask></defs>
+<mask id="fadeRight" maskUnits="userSpaceOnUse" x="0" y="0" width="${BOARD}" height="${BOARD}">${ed.west
+  ? `<rect x="${BOXX-40}" width="180" height="${BOARD}" fill="url(#gLeft)"/><rect x="${BOXX+140}" width="${BOXW-280}" height="${BOARD}" fill="#fff"/><rect x="${BOXX+BOXW-140}" width="180" height="${BOARD}" fill="url(#gRight)"/>`
+  : `<rect width="1500" height="${BOARD}" fill="#fff"/><rect x="1500" width="160" height="${BOARD}" fill="url(#gRight)"/>`}</mask></defs>
 ${mid}${ring}
 <rect x="${C}" y="${C}" width="${BOARD-2*C}" height="${BOARD-2*C}" fill="none" stroke="${INK}" stroke-width="5"/>
 <rect x="3" y="3" width="${BOARD-6}" height="${BOARD-6}" fill="none" stroke="${INK}" stroke-width="6"/>
 </svg>`;
-fs.writeFileSync(path.join(DIR, 'lift-access-board.svg'), svg);
-console.log('parks on board:', SPACES.filter(s => s.type === 'park').length, 'spaces:', SPACES.length);
+return svg;
+}
 
 (async () => {
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
+  for (const ed of EDITIONS) {
+  const svg = drawBoard(ed), out = ext => path.join(DIR, ed.file + '-board' + ext);
+  fs.writeFileSync(out('.svg'), svg);
+  console.log(ed.file, 'parks:', SPACES.filter(s => s.type === 'park').length, 'spaces:', SPACES.length);
   const html = `<!doctype html><style>@page{size:20in 20in;margin:0}html,body{margin:0}svg{display:block;width:20in;height:20in}</style>${svg}`;
   // 20 in = 1920 CSS px; x3.125 = 6000 px = 300 dpi
   const pg = await browser.newPage({ viewport:{ width:1920, height:1920 }, deviceScaleFactor:3.125 });
   await pg.setContent(html); await pg.evaluate(() => document.fonts.ready);
-  await pg.screenshot({ path:path.join(DIR, 'lift-access-board-6000px.png') });
-  await pg.pdf({ path:path.join(DIR, 'lift-access-board-20x20in.pdf'), width:'20in', height:'20in', printBackground:true });
+  await pg.screenshot({ path:out('-6000px.png') });
+  await pg.pdf({ path:out('-20x20in.pdf'), width:'20in', height:'20in', printBackground:true });
   // layout check: any text wider than its tile?
   const wide = await pg.evaluate(w => [...document.querySelectorAll('text')]
     .filter(t => t.parentNode.getAttribute('transform') && t.parentNode.querySelector(':scope > rect')?.getAttribute('height') === '266' && t.getBBox().width > w - 8)
     .map(t => t.textContent + ' ' + Math.round(t.getBBox().width)), W);
   console.log('text too wide:', wide.length ? wide : 'none');
+  await pg.close();
+  }
   await browser.close();
 })();
