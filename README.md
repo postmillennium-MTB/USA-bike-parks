@@ -11,7 +11,7 @@ Last update: December 2026.
 
 | | |
 |---|---|
-| Parks | 100 across 30 states: 96 open, 3 coming (announced / under construction), 1 closed |
+| Parks | 100 across 30 states: 95 open, 3 coming (announced / under construction), 2 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (Spike map, Summit crown, Classic) |
