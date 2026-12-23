@@ -4,7 +4,7 @@ An original property board game. 40 spaces and three editions:
 
 | Edition | Files |
 |---|---|
-| National mix | `lift-access-board-*` |
+| National (one state per park space: 26 states and B.C.) | `lift-access-board-*` |
 | West (western states, plus Whistler) | `lift-access-west-board-*` |
 | East (eastern states, Mont-Sainte-Anne, and Farside in Illinois on the Free Parking corner) | `lift-access-east-board-*` |
 
@@ -14,13 +14,15 @@ and `.svg` (editable master). Rebuild all of them with `node board-game/build.js
 Park choices are in the `EDITIONS` list at the top of `build.js`; prices are in `COLORS`. Vertical drops, map
 positions and state park counts are read from the guide's `index.html`, so they aren't typed twice.
 
-Each board has 22 park properties (East adds Farside). Peak heights share one scale per board,
-set by that board's tallest park. A park with no published vertical drop shows none.
+Every board has 22 park properties. East adds Farside on a corner. National adds Alyeska on a
+corner and a real park on each of the four lift lines. Peak heights share one scale per board, set
+by that board's tallest park. A park with no published vertical drop shows none.
 
-Color order follows the number of open parks per state: green (most), then yellow, red, orange,
-pink, light blue, brown. Ties go to the state with more vertical. Dark blue is the top two:
-Whistler and Mammoth, or Mont-Sainte-Anne and Killington in the East, where one color also mixes
-Mid-Atlantic states. Snow King is not counted: its lifts don't carry bikes.
+National colors are regions, and no two park spaces share a state. Deer Mountain Village (South
+Dakota) is not open yet. In West and East, colors are states, ordered by open parks per state
+(green most, then yellow, red, orange, pink, light blue, brown), and ties go to more vertical.
+East mixes Mid-Atlantic states in one color. Snow King is not counted: its lifts don't carry bikes.
+
 Fonts in `fonts/` are under the SIL
 Open Font License. Resort names belong to their owners: ask them before selling copies.
 

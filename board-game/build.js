@@ -19,7 +19,10 @@ const COLORS = {
 const STATE_NAMES = { CA:'California', CO:'Colorado', ID:'Idaho', MT:'Montana', NH:'New Hampshire',
   NM:'New Mexico', NY:'New York', OR:'Oregon', UT:'Utah', VT:'Vermont', BC:'British Columbia',
   MA:'Massachusetts', ME:'Maine', NC:'North Carolina', NJ:'New Jersey', PA:'Pennsylvania', WV:'West Virginia',
-  IL:'Illinois', QC:'Québec', MIDATL:'Mid-Atlantic' };
+  IL:'Illinois', QC:'Québec', AK:'Alaska', AR:'Arkansas', AZ:'Arizona', MI:'Michigan', MN:'Minnesota',
+  ND:'North Dakota', SD:'South Dakota', TX:'Texas', VA:'Virginia', WA:'Washington', WY:'Wyoming',
+  MIDATL:'Mid-Atlantic', DAK:'Dakotas', MW:'Midwest', SOUTH:'South', NENG:'New England', SW:'Southwest', NWR:'NW + Rockies' };
+const LIFTC = '#4F5D66';                     // national map: states that hold a lift line
 const FARSIDE = '#1F6F6F';
 // Map labels for the two top properties (offsets from the pin, in board units).
 const WEST_LABELS = [{ i:39, text:'WHISTLER', at:[24,3], anchor:'start' }, { i:37, text:'MAMMOTH', at:[-76,98], line:[-12,8,-72,70] }];
@@ -33,13 +36,24 @@ const SHARED = {                            // same on every board that has the 
   dblue:  [['Mammoth Mountain Bike Park',['MAMMOTH','MOUNTAIN']], ['Whistler Mountain Bike Park',['WHISTLER']]],
 };
 const EDITIONS = [
-  { file:'lift-access', labels:WEST_LABELS,
+  { file:'lift-access', badge:'NATIONAL EDITION', labels:WEST_LABELS, mixed:true, spread:true,
     view:{ par:[29.5,45.5], lon0:-96, lat0:37.5, box:[345,590,1310,750] },
-    states:{ brown:'NY', lblue:'VT', pink:'NH', orange:'ID', red:'CA', yellow:'UT', green:'CO' },
-    parks:{ ...SHARED,
-      brown: [['Plattekill Bike Park',['PLATTEKILL']], ['Gore Mountain Bike Park',['GORE','MOUNTAIN']]],
-      lblue: [['Mt. Snow Bike Park',['MT. SNOW']], ['Burke Mountain Bike Park',['BURKE','MOUNTAIN']], ['Killington Bike Park',['KILLINGTON']]],
-      pink:  [['Cranmore Bike Park',['CRANMORE']], ['Loon Mountain Bike Park',['LOON','MOUNTAIN']], ['Highland Bike Park',['HIGHLAND']]] } },
+    states:{ brown:'DAK', lblue:'MW', pink:'SOUTH', orange:'MIDATL', red:'NENG', yellow:'SW', green:'NWR' },
+    free:'Alyeska Bike Park', freeName:'ALYESKA', freePlace:'GIRDWOOD, ALASKA',
+    lifts:[                                    // each lift line is a park that really has that lift
+      { key:'Whitefish Bike Park', name:'WHITEFISH', lines:['THE','CHAIRLIFT'], icon:'chair' },
+      { key:'Jackson Hole Mountain Resort Bike Park', name:'JACKSON HOLE', lines:['THE','GONDOLA'], icon:'gondola' },
+      { key:'Mountain Creek Bike Park', name:'MOUNTAIN CREEK', lines:['THE','CABRIOLET'], icon:'cabrio' },
+      { key:'Inclined Plane Trails', name:'JOHNSTOWN', lines:['THE','FUNICULAR'], icon:'funi' }],
+    parks:{
+      brown:  [['Deer Mountain Village Bike Park',['DEER','MOUNTAIN']], ['Frostfire Park',['FROSTFIRE']]],
+      lblue:  [['Farside Bike Park @ Chestnut Mountain',['FARSIDE']], ['Boyne Mountain Bike Park',['BOYNE','MOUNTAIN']], ['Spirit Mountain Bike Park',['SPIRIT','MOUNTAIN']]],
+      pink:   [['OZ Trails Bike Park',['OZ TRAILS']], ['Spider Mountain Bike Park',['SPIDER','MOUNTAIN']], ['Sugar Mountain Bike Park',['SUGAR','MOUNTAIN']]],
+      orange: [['Massanutten Bike Park',['MASSANUTTEN']], ['Gore Mountain Bike Park',['GORE','MOUNTAIN']], ['Snowshoe Mountain Bike Park',['SNOWSHOE']]],
+      red:    [['Sugarloaf Bike Park',['SUGARLOAF']], ['Highland Bike Park',['HIGHLAND']], ['Killington Bike Park',['KILLINGTON']]],
+      yellow: [['Sunrise Bike Park',['SUNRISE']], ['Angel Fire Bike Park',['ANGEL FIRE']], ['Deer Valley Bike Park',['DEER','VALLEY']]],
+      green:  [['Stevens Pass Bike Park',['STEVENS','PASS']], ['Silver Mountain Bike Park',['SILVER','MOUNTAIN']], ['Trestle Bike Park',['TRESTLE']]],
+      dblue:  SHARED.dblue } },
   { file:'lift-access-west', west:true, badge:'WEST EDITION', labels:WEST_LABELS,
     view:{ par:[34,46], lon0:-113, lat0:41, box:[580,545,840,900] },
     only:['WA','OR','CA','NV','ID','MT','WY','UT','AZ','CO','NM'],
@@ -51,7 +65,7 @@ const EDITIONS = [
       lblue: [['Discovery Bike Park',['DISCOVERY']], ['Big Sky Bike Park',['BIG SKY']], ['Whitefish Bike Park',['WHITEFISH']]],
       pink:  [['Pajarito Bike Park',['PAJARITO']], ['Taos Ski Valley Bike Park',['TAOS','SKI VALLEY']], ['Angel Fire Bike Park',['ANGEL FIRE']]] } },
   { file:'lift-access-east', east:true, badge:'EAST EDITION', mixed:'lblue',
-    free:'Farside Bike Park @ Chestnut Mountain',            // takes the Free Parking corner
+    free:'Farside Bike Park @ Chestnut Mountain', freeName:'FARSIDE', freePlace:'GALENA, ILLINOIS',   // takes the Free Parking corner
     view:{ par:[37,45], lon0:-79, lat0:41, box:[345,555,1310,790] },
     only:['ME','NH','VT','MA','RI','CT','NY','NJ','PA','DE','MD','DC','VA','WV','NC','OH','KY','TN','IN','IL','MI','WI'],
     stateLabels:[['ME',-68.9,45.4],['NY',-76,43.1],['PA',-78,40.9],['WV',-81.1,39.1],['NC',-79.2,35.5],['IL',-89.2,39.9],
@@ -93,8 +107,13 @@ function setEdition(ed) {
   GROUPS = Object.fromEntries(Object.entries(COLORS).map(([g, c]) =>
     [g, { ...c, abbr:ed.states[g] || '', state:STATE_NAMES[ed.states[g]] || 'The Big Two' }]));
   const next = {};
+  let liftNo = 0;
   SPACES = RING.map(r => {
-    if (typeof r !== 'string') return ed.free && r.kind === 'tailgate' ? { type:'corner', kind:'farside', key:ed.free } : { ...r };
+    if (typeof r !== 'string') {
+      if (ed.free && r.kind === 'tailgate') return { type:'corner', kind:'freeride', key:ed.free, title:ed.freeName, place:ed.freePlace };
+      if (ed.lifts && r.type === 'lift') return { ...r, ...ed.lifts[liftNo++] };
+      return { ...r };
+    }
     const i = next[r] = (next[r] ?? -1) + 1, [key, lines] = ed.parks[r][i];
     return { type:'park', g:r, key, lines, price:COLORS[r].prices[i] };
   });
@@ -117,7 +136,8 @@ const COORDS = grab('COORDS'), STATES = grab('US_STATES_GEO'), CANADA = grab('CA
       OTHER = grab('OTHER_PARKS');
 function loadFacts() {
   for (const s of SPACES.filter(s => s.key)) {
-    const at = page.indexOf('<div class="park-name">' + s.key + '</div>');
+    const open = '<div class="park-name">' + s.key;
+    const at = [open + '</div>', open + ' <em'].map(t => page.indexOf(t)).find(i => i >= 0) ?? -1;
     if (at < 0) {                            // a Canadian park, from the snapshot in the guide
       const o = OTHER.parks.find(p => p.name.en === s.key);
       if (!o) throw new Error('Not in the guide: ' + s.key);
@@ -145,6 +165,7 @@ const ICONS = {   // drawn in a 100x80 box, centred on 0,0
   chair:  `<path d="M-50-32 50-44" /><path d="M0-38V-2H-24V16H24V-2H0M-24 16v12M24 16v12M-30 30h60"/>`,
   gondola:`<path d="M-50-30 50-44"/><path d="M0-37V-20"/><rect x="-30" y="-20" width="60" height="52" rx="14"/><path d="M-30 2h60M0-20V2"/>`,
   tbar:   `<path d="M-50-40 50-40"/><path d="M0-40V22M-30 22h60"/><circle cx="-34" cy="22" r="4"/><circle cx="34" cy="22" r="4"/>`,
+  cabrio: `<path d="M-50-30 50-44M0-37V-8M-30-8H30M-28-8V26q0 8 8 8h40q8 0 8-8V-8M-28 10H28"/><circle cx="-13" cy="-21" r="6"/><circle cx="14" cy="-21" r="6"/>`,
   funi:   `<path d="M-48 36 48-12"/><path d="M-30 14V-18L26-46V-14Z"/><path d="M-30-2 26-30M-2-32v32"/><circle cx="-20" cy="18" r="6"/><circle cx="18" cy="-1" r="6"/>`,
   bolt:   `<path d="M8-40-24 6H-2L-8 40 24-8H2Z"/>`,
   drop:   `<path d="M-10-36C2-16 14-2 14 10a24 24 0 0 1-48 0C-34-2-22-16-10-36ZM28-34c6 10 12 16 12 23a12 12 0 0 1-24 0c0-7 6-13 12-23ZM30 12c4 7 8 11 8 16a8 8 0 0 1-16 0c0-5 4-9 8-16Z"/>`,
@@ -187,11 +208,16 @@ function tile(s) {
     const stName = STATE_NAMES[s.st].toUpperCase();
     o += T(m, 37, stName, stName.length > 13 ? 22 : stName === 'MASSACHUSETTS' ? 24 : 27, { fill:G.ink, ls:1.5 });
     o += stack(s.lines, s.lines.length > 1 ? 86 : 100, 31);
+    const soon = !s.vert && s.shown.match(/^Coming (\d{4})/), muted = { fill:'#5C665B', ls:3 };
     o += s.vert ? peak(m, 215, s.vert, G.color)
-                : T(m, 180, 'VERT', 22, { fill:'#5C665B', ls:3 }) + T(m, 204, 'NOT LISTED', 22, { fill:'#5C665B', ls:3 });
+       : soon ? T(m, 172, 'COMING', 30, muted) + T(m, 205, soon[1], 34, muted)
+       : T(m, 180, 'VERT', 22, muted) + T(m, 204, 'NOT LISTED', 22, muted);
     o += `<path d="M14 215H${n(W-14)}" stroke="${INK}" stroke-width="1.6"/>`;
-    o += T(m, 232, s.vert ? s.vertText + ' FT VERT' : s.shown.toUpperCase(), 13, { body:1, bold:1 });
+    o += T(m, 232, s.vert ? s.vertText + ' FT VERT' : soon ? 'NOT OPEN YET' : s.shown.toUpperCase(), 13, { body:1, bold:1 });
     o += T(m, 255, '$' + s.price, 25);
+  } else if (s.type === 'lift' && s.key) {
+    o += stack(s.lines, 42, 33) + icon(s.icon, m, 135, 1) + T(m, 201, s.name, 21) +
+      T(m, 220, STATE_NAMES[s.st].toUpperCase(), 15, { ls:1.5, fill:'#4F5D50' }) + T(m, 252, '$200', 25);
   } else if (s.type === 'lift') {
     o += stack(s.lines, 42, 33) + icon(s.icon, m, 147, 1.2) + T(m, 221, 'LIFT LINE', 17, { ls:3 }) + T(m, 252, '$200', 25);
   } else if (s.type === 'util') {
@@ -218,11 +244,11 @@ function corner(kind, x, y, rot, s) {
     o += `<rect x="66" width="200" height="200" fill="#F08A24" stroke="${INK}" stroke-width="2.5"/>`;
     o += `<g transform="rotate(45 166 100)">${T(166, 57, 'SKI', 34, { ls:2 })}${icon('cross', 166, 100, .85, INK, 6)}${T(166, 166, 'PATROL', 34, { ls:2 })}</g>`;
     o += `<g transform="rotate(90 33 100)">${T(33, 111, 'JUST', 32, { ls:4 })}</g>` + T(166, 243, 'SPECTATING', 32, { ls:2 });
-  } else if (kind === 'farside') {
+  } else if (kind === 'freeride') {
     const cream = { fill:PAPER, ls:2 };
     o += `<rect width="${C}" height="${C}" fill="${FARSIDE}" stroke="${INK}" stroke-width="2.5"/>`;
-    o += g(T(m, 58, 'FREE RIDE', 27, { fill:PAPER, ls:5 }) + T(m, 114, 'FARSIDE', 66, cream) + icon('jump', m, 154, .85, PAPER) +
-      T(m, 214, 'GALENA, ILLINOIS', 21, cream) + T(m, 238, s.vertText + ' FT VERT', 18, cream));
+    o += g(T(m, 58, 'FREE RIDE', 27, { fill:PAPER, ls:5 }) + T(m, 114, s.title, 66, cream) + icon('jump', m, 154, .85, PAPER) +
+      T(m, 214, s.place, 21, cream) + T(m, 238, s.vertText + ' FT VERT', 18, cream));
   } else if (kind === 'tailgate') {
     o += g(T(m, 64, 'FREE PARKING', 22, { ls:3 }) + icon('tailg', m, 126, 1.05) + T(m, 228, 'TAILGATE', 52));
   } else {
@@ -303,14 +329,22 @@ mid += `<g mask="url(#fadeTop)"><g mask="url(#fadeRight)"><path d="${d(CANADA.ge
 const stateColor = {};
 SPACES.forEach(s => {
   if (s.type === 'park' && s.g !== 'dblue') stateColor[s.st] = GROUPS[s.g].color;
-  if (s.kind === 'farside') stateColor[s.st] = FARSIDE;
+  if (s.kind === 'freeride') stateColor[s.st] = FARSIDE;
 });
+SPACES.forEach(s => {                                  // states holding only a top property or a lift line
+  if (s.key && !stateColor[s.st]) stateColor[s.st] = s.g === 'dblue' ? GROUPS.dblue.color : LIFTC;
+});
+// states that have a lift park in the guide (open or coming) but no space on this board
+const onBoard = new Set(SPACES.filter(s => s.key && s.st !== 'BC').map(s => s.st));
+const elsewhere = [...page.matchAll(/class="state-section" data-state="([^"]+)"/g)]
+  .map(a => STATES.features.find(f => f.properties.name === a[1]).id).filter(id => !onBoard.has(id));
 drawn.forEach(f => {
   const on = stateColor[f.id];
   mid += `<path d="${d(f.geometry)}" fill="${PAPER}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`;
   if (on) mid += `<path d="${d(f.geometry)}" fill="${on}" opacity=".45" stroke="${INK}" stroke-width="1.3"/>`;
+  if (ed.spread && elsewhere.includes(f.id)) mid += `<path d="${d(f.geometry)}" fill="url(#hatch)" stroke="${INK}" stroke-width="1.3"/>`;
 });
-const pins = SPACES.filter(s => s.key).map(s => { const [x, y] = xy(s.ll[1], s.ll[0]); return { s, x, y, big:s.g === 'dblue' }; });
+const pins = SPACES.filter(s => s.key && s.st !== 'AK').map(s => { const [x, y] = xy(s.ll[1], s.ll[0]); return { s, x, y, big:s.g === 'dblue' }; });
 for (let it = 0; it < 80; it++) pins.forEach((a, i) => pins.slice(i + 1).forEach(b => {
   const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || .1, min = a.big || b.big ? 25 : 17;
   if (dist >= min) return;
@@ -319,7 +353,9 @@ for (let it = 0; it < 80; it++) pins.forEach((a, i) => pins.slice(i + 1).forEach
   if (!b.big) { b.x += ux*push*(a.big ? 2 : 1); b.y += uy*push*(a.big ? 2 : 1); }
 }));
 pins.sort((a, b) => a.big - b.big).forEach(({ s, x, y, big }) => {
-  mid += s.kind === 'farside'
+  mid += s.type === 'lift'
+    ? `<rect x="${n(x-8)}" y="${n(y-8)}" width="16" height="16" fill="${INK}" stroke="${PAPER}" stroke-width="2.5"/>`
+    : s.kind === 'freeride'
     ? `<path d="M${n(x)} ${n(y-16)}l16 16-16 16-16-16Z" fill="${FARSIDE}" stroke="${INK}" stroke-width="2.5"/>`
     : big
     ? `<path d="M${n(x)} ${n(y-17)}l5 11.5 12.5 1.3-9.4 8.4 2.7 12.3-10.8-6.3-10.8 6.3 2.7-12.3-9.4-8.4 12.5-1.3Z" fill="${GROUPS.dblue.color}" stroke="${PAPER}" stroke-width="2.5"/>`
@@ -336,6 +372,22 @@ ed.labels.forEach(l => {
   const [x, y] = xy(lon, lat); mid += T(x, y, a, 27, { ls:2, fill:stateColor[a] ? (stateColor[a] === FARSIDE ? PAPER : INK) : '#6B7468' });
 });
 
+if (ed.spread) {                             // Alaska, at its own scale
+  const a1 = 55*R, a2 = 65*R, an = (Math.sin(a1)+Math.sin(a2))/2, ac = Math.cos(a1)**2 + 2*an*Math.sin(a1);
+  const ak = (lon, lat) => { const r = Math.sqrt(ac - 2*an*Math.sin(lat*R))/an, th = an*(lon + 152)*R; return [r*Math.sin(th), r*Math.cos(th)]; };
+  const land = rings(STATES.features.find(f => f.id === 'AK').geometry).filter(r => r.every(p => p[0] < -129));
+  const all = land.flat().map(p => ak(...p)), xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const [x0, y0, x1, y1] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  const box = [345, 1164, 250, 160], k = Math.min(box[2]/(x1-x0), box[3]/(y1-y0));
+  const at = (lon, lat) => { const [x, y] = ak(lon, lat); return [box[0] + (x-x0)*k, box[1] + (y-y0)*k]; };
+  const shape = land.map(r => 'M' + r.map(p => at(...p).map(n).join(' ')).join('L') + 'Z').join('');
+  mid += `<rect x="${box[0]-16}" y="${box[1]-14}" width="${box[2]+32}" height="${box[3]+56}" rx="14" fill="#DCE6D3" stroke="${INK}" stroke-width="2"/>` +
+    `<path d="${shape}" fill="${PAPER}" stroke="${INK}" stroke-width="1.3"/><path d="${shape}" fill="${FARSIDE}" opacity=".45"/>`;
+  const park = SPACES.find(s => s.kind === 'freeride'), [px, py] = at(park.ll[1], park.ll[0]);
+  mid += `<path d="M${n(px)} ${n(py-13)}l13 13-13 13-13-13Z" fill="${FARSIDE}" stroke="${PAPER}" stroke-width="2.5"/>` +
+    T(box[0] + box[2]/2, box[1] + box[3] + 28, 'ALASKA', 26, { ls:4 });
+}
+
 // colour key
 const KEY = ['green','yellow','red','orange','pink','lblue','brown'];
 const parksPer = abbr => {          // open parks per state, counted from the guide
@@ -347,7 +399,7 @@ const parksPer = abbr => {          // open parks per state, counted from the gu
 const chip = (x, y, g) => {
   const G = GROUPS[g];
   return `<rect x="${x-78}" y="${y}" width="156" height="34" rx="5" fill="${G.color}" stroke="${INK}" stroke-width="2"/>` +
-    T(x, y + 26, G.state.toUpperCase(), 25, { fill:G.ink, ls:1 }) + T(x, y + 57, ed.mixed === g ? SPACES.filter(s => s.g === g).map(s => s.st).join(' · ') : parksPer(G.abbr) + ' PARKS', 19, { ls:2 });
+    T(x, y + 26, G.state.toUpperCase(), 25, { fill:G.ink, ls:1 }) + T(x, y + 57, ed.mixed === true || ed.mixed === g ? SPACES.filter(s => s.g === g).map(s => s.st).join(' · ') : parksPer(G.abbr) + ' PARKS', 19, { ls:2 });
 };
 if (ed.west) {                               // key down the right, height scale down the left
   mid += T(1575, 640, 'OPEN PARKS', 30, { ls:4 }) + T(1575, 672, 'BY STATE', 30, { ls:4 });
@@ -358,7 +410,9 @@ if (ed.west) {                               // key down the right, height scale
   });
   mid += T(425, 1102, 'ONE SCALE ON EVERY TILE', 19, { ls:2 });
 } else {
-  mid += T(1000, 1384, 'PEAK HEIGHT ON EVERY TILE = VERTICAL DROP, ONE SCALE BOARD-WIDE', 22, { ls:3 });
+  if (ed.spread) mid += T(1000, 1360, `PARKS FROM ${onBoard.size} STATES AND B.C.  ·  PEAK HEIGHT = VERTICAL DROP`, 22, { ls:3 }) +
+    T(1000, 1390, 'SQUARES = LIFT LINES  ·  HATCHED STATES HAVE PARKS TOO', 22, { ls:3 });
+  else mid += T(1000, 1384, 'PEAK HEIGHT ON EVERY TILE = VERTICAL DROP, ONE SCALE BOARD-WIDE', 22, { ls:3 });
   KEY.forEach((g, i) => { mid += chip(400 + i * 200, 1404, g); });
 }
 
@@ -375,6 +429,7 @@ const face = (fam, w, f) => `@font-face{font-family:'${fam}';font-weight:${w};sr
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${BOARD} ${BOARD}" width="20in" height="20in">
 <!-- (c) 2026 Post Millennium Renaissance. PolyForm Noncommercial 1.0.0. Fonts: Bebas Neue and DM Sans (SIL OFL). -->
 <defs><style>${face('Bebas', 400, 'bebas-neue-latin-400-normal.woff2')}${face('DMS', 400, 'dm-sans-latin-400-normal.woff2')}${face('DMS', 700, 'dm-sans-latin-700-normal.woff2')}</style>
+<pattern id="hatch" patternUnits="userSpaceOnUse" width="12" height="12" patternTransform="rotate(45)"><path d="M0 0V12" stroke="${INK}" stroke-width="2.5" opacity=".4"/></pattern>
 <clipPath id="midclip"><rect x="${C}" y="${C}" width="${BOARD-2*C}" height="${BOARD-2*C}"/></clipPath>
 <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
 <linearGradient id="gRight" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -396,7 +451,8 @@ return svg;
   for (const ed of EDITIONS) {
   const svg = drawBoard(ed), out = ext => path.join(DIR, ed.file + '-board' + ext);
   fs.writeFileSync(out('.svg'), svg);
-  console.log(ed.file, 'parks:', SPACES.filter(s => s.key).length, 'spaces:', SPACES.length);
+  const st = SPACES.filter(s => s.key).map(s => s.st);
+  console.log(ed.file, 'parks:', st.length, 'states/provinces:', new Set(st).size, 'spaces:', SPACES.length);
   const html = `<!doctype html><style>@page{size:20in 20in;margin:0}html,body{margin:0}svg{display:block;width:20in;height:20in}</style>${svg}`;
   // 20 in = 1920 CSS px; x3.125 = 6000 px = 300 dpi
   const pg = await browser.newPage({ viewport:{ width:1920, height:1920 }, deviceScaleFactor:3.125 });
