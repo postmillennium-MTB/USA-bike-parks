@@ -667,6 +667,12 @@ Woodward Tahoe got mileage, lift, season or e-bike fixes from the resorts and 20
 Lee Canyon's vertical went from 1,000+ ft to ~710 ft (Trailforks); the higher figure is the whole
 ski area's. All of it was read through web search results, not the pages themselves.
 
+Dodge Ridge: the 1,600 ft vertical and 8,200 ft peak were removed. They look like ski-area figures:
+older resort and trail-listing pages put the top of the bike lift (Chair 3) near 7,400 ft, well below
+an 8,200 ft peak, and no bike-park vertical is published. A gap is better than a wrong number, so the
+card shows none, and the park stays out of the vertical ranking and the Mountain tab until a real
+figure turns up.
+
 Looked at and not added: Heavenly (its gondola started taking bikes in August 2026, but the riding
 connects to public trails rather than a downhill park) and Mt. Shasta Ski Park (lift-served biking is
 listed on Trailforks; no confirmed 2026 lift operation).
