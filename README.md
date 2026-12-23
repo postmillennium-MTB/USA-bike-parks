@@ -658,6 +658,19 @@ resort's 2025 summer trail map, the latest it publishes. June 13, 2026 bike haul
 Resorts and KPCW (via search). Crescent Express vertical (1,743 ft): third-party lift listings
 (Wikipedia, skiresort.info). No lift-served trail mileage is published, so the card shows none.
 
+### California and Nevada audit (December 2026)
+
+China Peak is closed for good (2026 was its last season) and Dodge Ridge did not open in 2026, so
+both rows are marked closed. Mountain High paused biking for 2026 and says it aims to return, so it
+stays open with a "2026 Season: Closed" line. Snow Summit, Snow Valley, Mammoth, Northstar and
+Woodward Tahoe got mileage, lift, season or e-bike fixes from the resorts and 2026 news coverage.
+Lee Canyon's vertical went from 1,000+ ft to ~710 ft (Trailforks); the higher figure is the whole
+ski area's. All of it was read through web search results, not the pages themselves.
+
+Looked at and not added: Heavenly (its gondola started taking bikes in August 2026, but the riding
+connects to town trails rather than a downhill park) and Mt. Shasta Ski Park (lift-served biking is
+listed on Trailforks; no confirmed 2026 lift operation).
+
 ### Brighton vertical drop added (October 2026)
 
 Brighton (UT) now shows a Vertical Drop of 2,494 ft, sourced from Pinkbike's DH Bike Parks Guide, so it joins the Stats and Mountain views. The note flags that this exceeds the resort's 1,745 ft winter ski vertical. Excluded-from-rankings count: 5 → 4.
