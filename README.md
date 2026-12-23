@@ -11,7 +11,7 @@ Last update: December 2026.
 
 | | |
 |---|---|
-| Parks | 99 across 30 states: 95 open, 3 coming (announced / under construction), 1 closed |
+| Parks | 100 across 30 states: 96 open, 3 coming (announced / under construction), 1 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (Spike map, Summit crown, Classic) |
@@ -649,6 +649,14 @@ Patent 268,339) at 64px fading right to left, each inked in the current theme's
 accent. Both are hidden in print. At fully inked pixels the texture lowers muted text to
 about 5.9–6.9:1; main text stays above 10:1. The credit lines in the footer are
 required.
+
+### Park City Mountain added (December 2026)
+
+Lift-served downhill riding without a formal bike park. Bike haul (Crescent Express, Red Pine
+Gondola), the e-bike ban, the 3 in. tire limit and the downhill-directional trails are from the
+resort's 2025 summer trail map, the latest it publishes. June 13, 2026 bike haul opening: Vail
+Resorts and KPCW (via search). Crescent Express vertical (1,743 ft): third-party lift listings
+(Wikipedia, skiresort.info). No lift-served trail mileage is published, so the card shows none.
 
 ### Brighton vertical drop added (October 2026)
 
