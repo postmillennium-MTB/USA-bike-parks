@@ -668,7 +668,7 @@ Lee Canyon's vertical went from 1,000+ ft to ~710 ft (Trailforks); the higher fi
 ski area's. All of it was read through web search results, not the pages themselves.
 
 Looked at and not added: Heavenly (its gondola started taking bikes in August 2026, but the riding
-connects to town trails rather than a downhill park) and Mt. Shasta Ski Park (lift-served biking is
+connects to public trails rather than a downhill park) and Mt. Shasta Ski Park (lift-served biking is
 listed on Trailforks; no confirmed 2026 lift operation).
 
 ### Brighton vertical drop added (October 2026)
