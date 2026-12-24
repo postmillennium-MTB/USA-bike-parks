@@ -11,7 +11,7 @@ Last update: December 2026.
 
 | | |
 |---|---|
-| Parks | 100 across 30 states: 96 open, 3 coming (announced / under construction), 1 closed |
+| Parks | 100 across 30 states: 95 open, 3 coming (announced / under construction), 2 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (six styles: Spike map, Summit crown, Classic, Ridgeline, Region columns, Region mosaic) |
@@ -692,6 +692,25 @@ Gondola), the e-bike ban, the 3 in. tire limit and the downhill-directional trai
 resort's 2025 summer trail map, the latest it publishes. June 13, 2026 bike haul opening: Vail
 Resorts and KPCW (via search). Crescent Express vertical (1,743 ft): third-party lift listings
 (Wikipedia, skiresort.info). No lift-served trail mileage is published, so the card shows none.
+
+### California and Nevada audit (December 2026)
+
+China Peak is closed for good (2026 was its last season) and Dodge Ridge did not open in 2026, so
+both rows are marked closed. Mountain High paused biking for 2026 and says it aims to return, so it
+stays open with a "2026 Season: Closed" line. Snow Summit, Snow Valley, Mammoth, Northstar and
+Woodward Tahoe got mileage, lift, season or e-bike fixes from the resorts and 2026 news coverage.
+Lee Canyon's vertical went from 1,000+ ft to ~710 ft (Trailforks); the higher figure is the whole
+ski area's. All of it was read through web search results, not the pages themselves.
+
+Dodge Ridge: the 1,600 ft vertical and 8,200 ft peak were removed. They look like ski-area figures:
+older resort and trail-listing pages put the top of the bike lift (Chair 3) near 7,400 ft, well below
+an 8,200 ft peak, and no bike-park vertical is published. A gap is better than a wrong number, so the
+card shows none, and the park stays out of the vertical ranking and the Mountain tab until a real
+figure turns up.
+
+Looked at and not added: Heavenly (its gondola started taking bikes in August 2026, but the riding
+connects to public trails rather than a downhill park) and Mt. Shasta Ski Park (lift-served biking is
+listed on Trailforks; no confirmed 2026 lift operation).
 
 ### Brighton vertical drop added (October 2026)
 
