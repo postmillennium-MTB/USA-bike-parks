@@ -1085,6 +1085,23 @@ main{padding:12px 12px 48px;max-width:1400px;margin:0 auto}
 /* state flag in the bottom-right corner of each card, 36 px tall like the Europe guide's badges (see STATE FLAGS) */
 .card-flag{display:block;flex:none;margin-left:auto;border-radius:2px;box-shadow:0 0 0 1px var(--card-border)}
 
+/* ── PHONE ROW HEADS ── Park names must never be cut off. The pills don't shrink, so on a phone they
+   squeezed the name to as little as nothing. Here the name takes the whole first line; the city,
+   vertical and pills share the second, and the pills drop to a third only if they don't fit.
+   display:contents lets the name and the city line be placed separately without editing 100 rows.
+   "screen" keeps print as it was. */
+@media screen and (max-width:768px){
+  .park-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;text-wrap:balance}
+}
+@media screen and (max-width:600px){
+  .park-row-head{flex-wrap:wrap;row-gap:4px}
+  .park-row-info{display:contents}
+  .park-name{flex:1 1 calc(100% - 36px);min-width:0}   /* the 36px leaves room for the chevron */
+  .park-expand-btn{order:1}
+  .park-meta{order:2;flex:1 1 auto;margin-top:0}
+  .park-tags{order:3;margin-left:auto}
+}
+
 /* ── DESKTOP GRID OVERRIDE (768px+) ── */
 @media(min-width:769px){
   header{padding:44px 32px 36px}
