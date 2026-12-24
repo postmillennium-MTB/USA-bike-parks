@@ -14,7 +14,7 @@ Last update: December 2026.
 | Parks | 100 across 30 states: 95 open, 3 coming (announced / under construction), 2 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
-| Views | Map (with road-trip mode), Stats, Mountain (Spike map, Summit crown, Classic) |
+| Views | Map (with road-trip mode), Stats, Mountain (six styles: Spike map, Summit crown, Classic, Ridgeline, Region columns, Region mosaic) |
 | Scope | Lift-access, downhill-oriented riding only: a chairlift, gondola or funicular carries bikes up to dedicated downhill trails (pump tracks, skills parks and shuttle-only operations are excluded) |
 | File size | ~1 MB (most of it inlined Leaflet, the ~75 KB of state flags, the state-boundary data and the ~177 KB US + Canada highway network) |
 
@@ -44,10 +44,11 @@ with its own single `index.html`, and each links to the other three from the
 Nothing is shared at runtime. These blocks are copied into every guide and must stay
 identical:
 
-- **Mountain tab, Spike map and Summit crown:** everything between
-  `MOUNTAIN TAB STYLES (shared)` and `END MOUNTAIN TAB STYLES`. Each guide sets its own
-  frames, colours, groups and data hooks in the `var MV = {...}` object just above the
-  block, never inside it.
+- **Mountain tab styles:** everything between `MOUNTAIN TAB STYLES (shared)` and
+  `END MOUNTAIN TAB STYLES` (the icon grid and every chart but Classic), and its styles
+  between `MOUNTAIN STYLE GRID CSS (shared)` and `END MOUNTAIN STYLE GRID CSS`. Each guide
+  sets its own frames, colours, groups and data hooks in the `var MV = {...}` object just
+  above the script block, never inside it.
 - **Classic peak chart:** `function renderPeakChart`. Each guide only supplies the items.
 - **"Other bike parks:" flag row:** the styles between `SISTER GUIDES ROW STYLES (shared)`
   and `END SISTER GUIDES ROW STYLES`, and the markup between `SISTER GUIDES ROW (shared)`
@@ -109,10 +110,19 @@ Added the same three-tab structure as the Canadian tool, same icons:
   (default), name, or state, with animated bar rows and four summary cards
   (biggest, median, average, combined). Parks with no published vertical are
   visibly excluded rather than guessed at — see "Known data issues" below.
-- **Mountain** — pick up to 8 parks and see their vertical drops stacked as a
-  skyline, so the scale differences are visible rather than abstract.
-  "Biggest 5," "Surprise me," and "Add Five" buttons for quick starts —
-  Add Five appends to the current selection rather than replacing it.
+- **Mountain** — vertical drop in six styles, picked from an icon grid (two rows of
+  three) and remembered on the device. Every style but Classic shows each park with a
+  published vertical that passes the search box and filter buttons, on one shared scale.
+  - **Spike map** (default): a tilted map with a spike rising from each park.
+  - **Summit crown:** a ring of peaks, one per park, grouped by region.
+  - **Classic:** pick any number of parks and see their vertical drops as a skyline.
+    "Biggest 5," "Surprise me," and "Add Five" give quick starts.
+  - **Ridgeline:** one ridge per region, north at the back; each peak is a park, placed
+    west to east. Alaska has its own strip at the left, off that scale. Scrolls sideways
+    on phones.
+  - **Region columns:** a dot per park in a column per region, with a bar at the median.
+  - **Region mosaic:** a tile per park sized by its vertical, grouped by region. Resorts
+    don't all measure vertical the same way, and the chart says so.
 
 Leaflet 1.9.4 and Leaflet.markercluster 1.5.3 are inlined in full (copied out
 of the Canadian tool's file) so this stays a single self-contained HTML file.
@@ -871,6 +881,14 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
   buttons. The style choice is remembered on the device.
 - Built from the Europe guide's version; the same code block runs in the Canada and New
   Zealand guides (see `CLAUDE.md`).
+
+### Mountain tab: Ridgeline, Region columns and Region mosaic (December 2026)
+
+- Three more styles, brought over from the Europe guide and moved into the shared block,
+  so all four guides have them. The three Style buttons became an icon grid.
+- Alaska sits in its own strip on the Ridgeline; on one scale it left half the chart empty.
+- The same release measured the new text in all four themes; the selected button was
+  too faint in two of them and was fixed.
 
 ### "Other bike parks:" flag row and a shared-code check (December 2026)
 
