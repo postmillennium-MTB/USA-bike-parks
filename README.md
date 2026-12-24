@@ -28,6 +28,29 @@ This file is the running log of changes, newest sections near the bottom of
 
 ---
 
+## How park cards are written
+
+The standard for all four PMR park guides (USA, Canada, New Zealand and Europe), set by the
+author in December 2026. It applies to new and rewritten cards; older cards here keep their
+text until they are next rewritten.
+
+**Voice.** The author's own, "redfoxrun" (their Pinkbike handle): plain, short, data-first
+sentences that say what is not known. Never invent ride experiences, and never write as if the
+author rode somewhere unless they say so.
+
+**What makes a park different.** Cover what applies and skip what doesn't:
+
+- the nearest big city, and how far it is in a straight line
+- **Funiculars and easyLOOP systems: call them out in almost every case.** Funiculars above all,
+  because they are relatively unique. An easyLOOP is a tow hook that lets a drag lift pull bikes
+  by the stem. Mention any other lift only when it's worth knowing about
+- a well-known racer from the town or the area
+- bike and component makers, and notable residents, near the park, in the state, or
+  elsewhere in the USA. Not every park will have one, so leave this out when nothing fits
+- races, festivals and local history or geography
+
+**Sources.** Every claim needs one that can be checked. If there is none, leave the claim out.
+
 ## Sister guides
 
 This guide is one of four PMR lift-served bike park guides. Each one is its own repo
