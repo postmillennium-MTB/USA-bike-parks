@@ -373,6 +373,9 @@ Two details worth knowing:
 
 ### 12. Peak elevation as a separate metric from vertical drop
 
+> **No longer on the page (December 2026).** Peak elevation is now kept only in this README: see
+> "Vertical drop is the one size metric" for the decision and the current record. This section is history.
+
 **The Mountain High / Dodge Ridge bug is fixed — and it turned out to affect
 both parks the same way.** Independently confirmed by roughly a dozen sources
 including each resort's own site:
@@ -457,6 +460,9 @@ just more of it.
 
 ### 13. "Peak" added to the Stats sort
 
+> **No longer on the page (December 2026).** Peak elevation is now kept only in this README: see
+> "Vertical drop is the one size metric" for the decision and the current record. This section is history.
+
 Sort order is now **Vertical, Peak, Name, State** as requested. Sorting by
 Peak ranks the same list (parks with a published vertical drop) by summit
 elevation instead; parks with no peak elevation on file drop to the bottom,
@@ -468,6 +474,10 @@ elevation is still visible on its own card.) Each row's subtitle now shows
 peak elevation inline when available: "Telluride, CO &middot; peak 13,150 ft."
 
 ### 14. Three follow-up fixes from your screenshot
+
+> **No longer on the page (December 2026).** Peak elevation is now kept only in this README: see
+> "Vertical drop is the one size metric" for the decision and the current record. The Peak-sort parts of this section
+> are history.
 
 **The confusing Peak-sort display is fixed.** You were right to flag this —
 sorting by Peak was reordering the list correctly, but the big number and bar
@@ -997,28 +1007,75 @@ Stevens Pass, Cranmore, Boyne Mountain and Snoqualmie were too high under that r
 | Summit Bike Park — Snoqualmie Pass | drop 1,447 ft &rarr; 1,000 ft; miles 10 miles (11 trails) &rarr; 11+ miles (14+ trails) | Resort: 1,000 ft of vertical; over 11 miles, 14+ trails; Silver Fir lift 313 m (1,027 ft) |
 | Grand Targhee Bike Park | miles 17 miles lift-served &rarr; 18 miles lift-served | Resort summer stats: 15.2 + 2.8 downhill miles |
 
-### Lift-served drops and summit elevations settled (December 2026)
+### Vertical drop is the one size metric (December 2026)
 
-Decided by Jon on December 24, 2026, closing the questions the size check above left open:
+Jon's decision, December 24, 2026: 96 of 100 parks have a vertical drop and only 40 have a peak elevation,
+so readers see vertical drop only, and peak elevation is tracked here instead.
 
 - **Vertical Drop is what the bike lifts reach, even when the resort advertises more.** The card's note
   gives the advertised figure where it differs.
-- **Peak Elevation is the mountain's summit, not the top of the bike lift.** A card may add a separate
-  "Trails Start At" figure. Don't label that one "Elevation": the page reads any label with "summit" or
-  "elevation" in it as the peak.
+- **Peak elevation is not shown on the page.** The "Peak Elevation" card line, the Stats tab's Peak sort,
+  its coverage line and the "peak" subtitles were removed. Don't add them back; add new figures to the
+  table below.
+- **"Trails Start At" stays on two cards** (Sunrise and Angel Fire). It tells riders how high they start and
+  isn't a size figure. Numbers inside card notes were also left alone.
+
+#### Peak elevation record
+
+40 parks. "Bike high point" is the highest place the bike lift or trails reach, where known. Blank means it
+was never looked up, not that it equals the summit. "Section 12" means Wikipedia comparison tables, the
+resort's Wikipedia page or the resort's site; which one was not recorded per park.
+
+| Park | Summit | Bike high point | Source |
+|---|---|---|---|
+| Angel Fire Bike Park | 10,677 ft | 10,677 ft | On the card since the first version; original source not recorded |
+| Beaver Creek Bike Park | 11,440 ft |  | Section 12 |
+| Bolton Valley Bike Park | 3,150 ft |  | Section 12 |
+| Breckenridge Bike Park | 12,998 ft | 11,059 ft | Section 15: breckenridge.com. Bike high point: Vista Haus, top of the Colorado SuperChair |
+| Brian Head Bike Park | 11,307 ft |  | Wikipedia page for the resort, rechecked December 2026: 11,307 ft is Brian Head Peak; the ski lifts top out at 10,920 ft |
+| Brighton Bike Park | 10,750 ft |  | Section 12 |
+| Burke Mountain Bike Park | 3,267 ft |  | Section 12 |
+| China Peak Bike Park | 8,709 ft |  | Section 12 |
+| Copper Mountain Bike Park | 12,441 ft |  | Section 12 |
+| Crested Butte Bike Park | 12,162 ft |  | Section 12 |
+| Deer Valley Bike Park | 9,570 ft | ~9,400 ft | Section 12. Bike high point: skiresort.com lift tops (2,865 m) |
+| Granby Ranch Bike Park | 9,202 ft |  | Section 12 |
+| Grand Targhee Bike Park | 9,862 ft |  | Section 12 |
+| Keystone Bike Park | 12,408 ft | 11,640 ft | Wikipedia page for the resort, rechecked December 2026. Bike high point: Dercum summit, September 2026 audit |
+| Killington Bike Park | 4,241 ft |  | Section 12 |
+| Loon Mountain Bike Park | 3,065 ft |  | Section 12 |
+| Mammoth Mountain Bike Park | 11,053 ft |  | Section 12 |
+| Massanutten Bike Park | 2,922 ft |  | DCSki, December 2026; also Wikipedia |
+| Mount Sunapee Bike Park | 2,743 ft | ~1,660 ft | Section 12. Bike high point: South Peak lift top (SnowBrains) |
+| Mountain High Bike Park | 8,200 ft | 7,892 ft | Wikipedia page for the resort, rechecked December 2026 (East Resort). Bike high point: Trailforks highest trailhead, confirmed by Jon; this is the figure the card showed |
+| Mt. Snow Bike Park | 3,600 ft |  | Section 12 |
+| Northstar Bike Park | 8,610 ft |  | Section 12 |
+| Plattekill Bike Park | 3,500 ft |  | Section 12 |
+| Powderhorn Bike Park | 9,850 ft |  | Section 12 |
+| Purgatory Bike Park | 10,822 ft |  | Section 12 |
+| Snow Basin Bike Park | 9,350 ft |  | Section 12 |
+| Snow Summit Bike Park | 8,174 ft |  | Wikipedia page for the resort, rechecked December 2026 |
+| Snowmass Bike Park | 12,510 ft |  | Section 12 |
+| Solitude Mountain Bike Park | 10,488 ft |  | Section 12 |
+| Steamboat Bike Park | 10,568 ft |  | Section 12 |
+| Stratton Mountain Bike Park | 3,940 ft |  | Section 12 |
+| Summit Bike Park — Snoqualmie Pass | 5,420 ft (Alpental) | 4,093 ft | Wikipedia page for the resort, rechecked December 2026. Alpental is a separate mountain across the pass. Bike high point: highest trailhead, confirmed by Jon; this is the figure the card showed |
+| Sundance Bike Park | 8,250 ft |  | Section 12 |
+| Sunrise Bike Park | 11,100 ft | 10,700 ft | Wikipedia page for the resort, rechecked December 2026 (its trail section says 11,000 ft for Apache Peak). Bike high point: sunrise.ski scenic lift page |
+| Telluride Bike Park | 13,150 ft |  | Section 12 |
+| Trestle Bike Park | 12,060 ft | 10,810 ft | Wikipedia page for the resort, rechecked December 2026 (Winter Park). Bike high point: September 2026 audit, the zone the bike lift serves |
+| Vail Bike Park | 11,570 ft |  | Section 12 |
+| Waterville Valley Bike Park | 4,004 ft |  | Section 12 |
+| Windham Mountain Bike Park | 3,100 ft |  | Section 12 |
+| Woodward Bike Park Tahoe | 7,700 ft |  | Section 12 |
+
+#### Drops settled the same day
 
 | Park | Change | Source |
 |---|---|---|
 | Deer Valley Bike Park | drop 3,000 ft &rarr; ~2,200 ft | skiresort.com: Silver Lake, Sterling and Homestake lifts span 2,195 to 2,865 m; the resort advertises up to 3,000 ft |
 | Burke Mountain Bike Park | drop 2,115 ft &rarr; 563 ft | newenglandskihistory.com: Sherburne Express rises 563 ft. The resort's 2,115 ft is from the summit, reached by weekend shuttle van or the toll road (skiburke.com/bike-park) |
 | Saddleback Bike Park | drop added: 346 ft | newenglandskihistory.com: South Branch Quad rises 346 ft, the only bike chairlift. The resort page gives both 1,000 and 1,800 ft |
-| Trestle Bike Park | peak 10,810 ft &rarr; 12,060 ft | Winter Park Resort's summit (Wikipedia) |
-| Keystone Bike Park | peak 11,640 ft &rarr; 12,408 ft | Keystone Resort's summit (Wikipedia) |
-| Sunrise Bike Park | "Elevation: Starts at 10,700 ft" &rarr; peak 11,100 ft, trails start at 10,700 ft | Sunrise Park Resort's top elevation (Wikipedia infobox; its trail section says 11,000 ft for Apache Peak) |
-
-**Still showing the highest bike trailhead, not a summit:** Mountain High (7,892 ft; the resort's top is
-8,200 ft) and Snoqualmie (4,093 ft; the resort's top is 5,420 ft, but at Alpental, a separate mountain).
-Jon confirmed both trailhead figures earlier in 2026, so they wait for his word.
 
 ## How the data flows
 
@@ -1059,13 +1116,12 @@ on the map.
 Mountain High (968 ft) and Dodge Ridge (1,600 ft) previously fell back to summit
 elevations and topped the Stats ranking; both now carry a real "Vertical Drop" stat.
 
-### Four parks are excluded from Stats/Mountain (correctly)
+### Parks excluded from Stats/Mountain (correctly)
 These publish no vertical-drop figure that reads as a single run's drop, and are
 deliberately left out of the ranked views rather than having a number invented for
 them. This is disclosed on-page ("X of 99 parks ranked · N publish no vertical drop and
 are left out rather than guessed at"):
 
-- Saddleback Bike Park (ME) — the resort quotes only combined total vertical
 - Deer Mountain Village Bike Park (Under Development) (SD) — "Coming 2027"
 - Bluewood Bike Park (Under Construction) (WA)
 - Snow King Mountain (WY) — explicitly "NO lift bike access currently"

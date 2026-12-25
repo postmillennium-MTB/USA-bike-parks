@@ -120,6 +120,8 @@ retire a park, edit the HTML row, not a data array. Each row carries:
 - Inside `.park-details`, a `.park-stats-grid` of label/value pairs
   (Vertical Drop, Trail Miles, Lifts, Season, etc. — whatever's relevant to
   that park) and a `.park-note` sentence of free-text context.
+  Vertical drop is the only size metric shown (Jon, December 2026). Don't put peak or summit elevation on
+  cards or in the Stats tab: record it in the README's "Peak elevation record" table.
 - `.park-tags` holds the visible pills (`tag-lift`, `tag-new` "Coming" or
   "New", `tag-closed` "Closed").
 
