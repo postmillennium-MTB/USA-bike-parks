@@ -145,7 +145,10 @@ Added the same three-tab structure as the Canadian tool, same icons:
     on phones.
   - **Region columns:** a dot per park in a column per region, with a bar at the median.
   - **Region mosaic:** a tile per park sized by its vertical, grouped by region. Resorts
-    don't all measure vertical the same way, and the chart says so.
+    don't all measure vertical the same way, and the chart says so. A switch above it offers
+    three by-state views as well (this guide only): **State** (one block per state), **Nested**
+    (regions split into states) and **Bars** (one bar per state, a segment per park, longest
+    first). Region is the default, and the choice is remembered on the device.
 
 Leaflet 1.9.4 and Leaflet.markercluster 1.5.3 are inlined in full (copied out
 of the Canadian tool's file) so this stays a single self-contained HTML file.
@@ -941,6 +944,9 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
 - Picking a park in the Mountain tab's Region mosaic shows the same flag on the card under
   the chart. The shared Mountain code offers the hook (`MV.emblem`); each guide decides what
   to put there.
+- The mosaic's by-state views hang off a second hook, `MV.views` (a style can offer several
+  drawings behind a switch). The three drawings are this guide's own, just above `var MV`.
+  On a phone the thinnest segments in Bars are narrow to tap; State and Nested are easier.
 - The flags are the current official ones from Wikimedia Commons ("Flag of <State>.svg";
   Minnesota and Utah show their 2024 flags), shrunk to 96 px tall WebP images and stored
   inside the page in `STATE_FLAGS` (just after `ALL_STATES`), one per state,
