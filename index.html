@@ -1084,6 +1084,7 @@ main{padding:12px 12px 48px;max-width:1400px;margin:0 auto}
 .park-map-link svg{width:13px;height:13px;flex:0 0 auto}
 /* state flag in the bottom-right corner of each card, 36 px tall like the Europe guide's badges (see STATE FLAGS) */
 .card-flag{display:block;flex:none;margin-left:auto;border-radius:2px;box-shadow:0 0 0 1px var(--card-border)}
+.mv-info .card-flag{margin-left:0}   /* on the mosaic's card it sits at the left, before the figure */
 
 /* ── PHONE ROW HEADS ── Park names must never be cut off. The pills don't shrink, so on a phone they
    squeezed the name to as little as nothing. Here the name takes the whole first line; the city,
@@ -4278,8 +4279,9 @@ const ALL_STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colora
    96 px tall WebP made from the Wikimedia Commons file "Flag of <State>.svg"
    (the current official flag: Minnesota's and Utah's 2024 flags), stored inline
    so the page makes no outside requests. Drawn once as <symbol>s, so each card
-   only references one. A new state needs its flag added here, or its cards
-   simply show none. */
+   only references one. The Mountain tab's mosaic shows it on the picked park's
+   card too. A new state needs its flag added here, or its cards simply show
+   none. */
 const STATE_FLAGS = {
   Alaska: { w:135, h:96, svg:'<image width="135" height="96" href="data:image/webp;base64,UklGRnYCAABXRUJQVlA4WAoAAAAQAAAAhgAAXwAAQUxQSBoAAAABMNO2DX8gZdltDKJ9iYg8/dd//X9GKY4iFFZQOCA2AgAAcA8AnQEqhwBgAD5tNphIJCMioSaYuGCADYllANW1iv9LqR8VNgi3AHQA9ADpAP2A9gDysvYy/bL9jPaZoCV9BIASoIZx4ytQQSW0xkoxlKEHBnwYJUJY+6oLX+H62OWLYzML51Bm09GHOyducREwS5MYwaitnvutdr8F5NKGDQbgVQUAAP746n342P2PY7AH2cAB7+6J//f/SFWIE1zjvbOK3GW+fu15cij6Id/VUuAP3KsaAXiOx4XYVyhI81vPUZSaFVL/zIwCASV/2z/i5cbxOjlDLCIBTm1AQiPxMN5WfdRONrYK25qdnhTCGzO7HJwjXrpubfpnOsd+Ekney6j9H6bBfTwFCCHflzGV7mOjLY9LJ72DFBeh2vbnur4omSX4eXPn4MI0DuNrczA8e2Z51jx2nuB3jcAMn8yi1n/6WqZyzIIreI+cCIXyAEQ+oSAX1j8Y+9AyhVj84Yg2LJctzZHwrbg1xWs/i5xvm7Tjp+Pv5aNEI9t/PpDGCvaiobTnAKP9vjkggekQ6eOIuMFqDRSe2AVgF3qPvXIjy9PUADEQ41XLBzanRzhbb8L3ba/zhK9u2ne9RsIflW6pHRAAEO2Yd/xpvvfVAuYh5I15C3KwgfOkTSUaG2jkMJGNh4d+R+HaX3puopFMWu4/bYPjYiZk7IL/vFmvAqKTwGcf82tA14i2T87+paidaU1V8C6auj2PUYxUYAAk+0Nm/DmsNB2zMFVEWyLXWr6sMNoGJL0AAAA="/>' },
   Arizona: { w:144, h:96, svg:'<image width="144" height="96" href="data:image/webp;base64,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"/>' },
@@ -5892,6 +5894,8 @@ var MV = {
   name: function(p) { return p.name; },
   shortName: function(p) { return p.name.replace(/\s*\(.*\)\s*$/, '').replace(/ Bike Park$/, '').replace(/ Mountain$/, ''); },
   sub: function(p) { return p.state + ' · ' + p.city; },
+  /* the state flag on the card under the mosaic */
+  emblem: function(p, style) { return style === 'mosaic' ? renderStateFlag(p.state) : ''; },
   tx: function() {
     var shown = MV.all().length;
     MV_TX.vizNote = shown + ' of ' + PARKS.length + ' parks publish a vertical drop, and all of them sit on one shared scale. '
@@ -5928,6 +5932,7 @@ var MV = {
      ridgeInset(p)  true for outlying parks: the ridgeline gives them a strip at the left, off its scale
      nf(v)     number formatter        total(m)  a group's summed vertical, as text
      est(p)    true if the vertical is an estimate (hollow dot, fainter tile)
+     emblem(p, style)  HTML for a small flag or crest at the start of the picked park's card, '' for none
      kind(p)   what the figure measures, shown under the chart
      more      extra styles: [{ key, icon, draw(parks, width), intro(), aria(), has(p), note(parks), info(p),
                figure(p), value(p), kind(p) }]; the last three replace the park's own figure where they return text */
@@ -6111,7 +6116,8 @@ function drawMountainViz() {
     return;
   }
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</span>'
+  info.innerHTML = (MV.emblem ? MV.emblem(sel, mountainStyle) : '')
+    + '<span class="mv-info-v" style="color:' + MV.valueColor(sel) + '">' + mvEsc(MV.fmt(sel)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(sel)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(MV.sub(sel)) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(sel.id) + '">' + tx.vizOpenCard + '</button>';
@@ -6695,7 +6701,8 @@ function xsShowInfo() {
   if (kind) bits.push(kind);
   if (more && more.info) bits.push(more.info(p));
   info.className = 'mv-info';
-  info.innerHTML = '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc((more && more.value && more.value(p)) || MV.fmt(p)) + '</span>'
+  info.innerHTML = (MV.emblem ? MV.emblem(p, mountainStyle) : '')
+    + '<span class="mv-info-v" style="color:' + MV.valueColor(p) + '">' + mvEsc((more && more.value && more.value(p)) || MV.fmt(p)) + '</span>'
     + '<span class="mv-info-txt"><span class="mv-info-n">' + mvEsc(MV.name(p)) + '</span>'
     + '<span class="mv-info-t">' + mvEsc(bits.join(' · ')) + '</span></span>'
     + '<button type="button" class="mv-open-btn" data-id="' + mvEsc(p.id) + '">' + tx.vizOpenCard + '</button>';

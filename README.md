@@ -938,6 +938,9 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
 
 - Each park card now shows its state's flag in the bottom-right corner, next to the
   website and Map links, 36 px tall to match the country badges in the Europe guide.
+- Picking a park in the Mountain tab's Region mosaic shows the same flag on the card under
+  the chart. The shared Mountain code offers the hook (`MV.emblem`); each guide decides what
+  to put there.
 - The flags are the current official ones from Wikimedia Commons ("Flag of <State>.svg";
   Minnesota and Utah show their 2024 flags), shrunk to 96 px tall WebP images and stored
   inside the page in `STATE_FLAGS` (just after `ALL_STATES`), one per state,
