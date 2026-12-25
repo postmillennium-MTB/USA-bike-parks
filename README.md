@@ -949,6 +949,13 @@ loampass.com/Destination/GraniteGorge, loampass.com/Destination/TaosSkiValley.
 - A park in a state with no flag entry simply shows no flag; add the state to
   `STATE_FLAGS` when the first park there is added.
 
+### Deer Valley trail miles corrected (December 2026)
+
+Trail Miles 70 &rarr; "Nearly 60 miles", the figure on the resort's own mountain biking page
+(read Dec 24, 2026). No other Deer Valley figure changed.
+
+Source: deervalley.com/things-to-do/activities/mountain-biking
+
 ## How the data flows
 
 The state/park list in the HTML (`<div class="state-section" data-state="...">`)
