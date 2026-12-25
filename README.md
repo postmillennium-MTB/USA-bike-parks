@@ -434,7 +434,8 @@ bike park's specific lift-top elevation.
 
 **Already present before this round (2 parks, untouched):** Sunrise Bike Park
 (AZ) and Angel Fire Bike Park (NM), both listed as "Elevation: Starts at
-X ft."
+X ft." (Sunrise changed to a summit figure in December 2026; Angel Fire's 10,677 ft
+already is the summit.)
 
 **One other lower-confidence figure:** Brian Head shows 11,307 ft, derived
 from base (9,600 ft) + vertical (1,707 ft) because the same Wikipedia article
@@ -996,10 +997,28 @@ Stevens Pass, Cranmore, Boyne Mountain and Snoqualmie were too high under that r
 | Summit Bike Park — Snoqualmie Pass | drop 1,447 ft &rarr; 1,000 ft; miles 10 miles (11 trails) &rarr; 11+ miles (14+ trails) | Resort: 1,000 ft of vertical; over 11 miles, 14+ trails; Silver Fir lift 313 m (1,027 ft) |
 | Grand Targhee Bike Park | miles 17 miles lift-served &rarr; 18 miles lift-served | Resort summer stats: 15.2 + 2.8 downhill miles |
 
-**Left open for the author:** Deer Valley's vertical (the resort says up to 3,000 ft; its bike lifts span
-about 2,200 ft), Burke's (2,115 ft is from the summit; the bike chairlift rises 563 ft), Saddleback's two
-conflicting sets of figures, and what Peak Elevation means (the top of the bike lifts at Trestle and
-Keystone, the resort summit elsewhere).
+### Lift-served drops and summit elevations settled (December 2026)
+
+Decided by Jon on December 24, 2026, closing the questions the size check above left open:
+
+- **Vertical Drop is what the bike lifts reach, even when the resort advertises more.** The card's note
+  gives the advertised figure where it differs.
+- **Peak Elevation is the mountain's summit, not the top of the bike lift.** A card may add a separate
+  "Trails Start At" figure. Don't label that one "Elevation": the page reads any label with "summit" or
+  "elevation" in it as the peak.
+
+| Park | Change | Source |
+|---|---|---|
+| Deer Valley Bike Park | drop 3,000 ft &rarr; ~2,200 ft | skiresort.com: Silver Lake, Sterling and Homestake lifts span 2,195 to 2,865 m; the resort advertises up to 3,000 ft |
+| Burke Mountain Bike Park | drop 2,115 ft &rarr; 563 ft | newenglandskihistory.com: Sherburne Express rises 563 ft. The resort's 2,115 ft is from the summit, reached by weekend shuttle van or the toll road (skiburke.com/bike-park) |
+| Saddleback Bike Park | drop added: 346 ft | newenglandskihistory.com: South Branch Quad rises 346 ft, the only bike chairlift. The resort page gives both 1,000 and 1,800 ft |
+| Trestle Bike Park | peak 10,810 ft &rarr; 12,060 ft | Winter Park Resort's summit (Wikipedia) |
+| Keystone Bike Park | peak 11,640 ft &rarr; 12,408 ft | Keystone Resort's summit (Wikipedia) |
+| Sunrise Bike Park | "Elevation: Starts at 10,700 ft" &rarr; peak 11,100 ft, trails start at 10,700 ft | Sunrise Park Resort's top elevation (Wikipedia infobox; its trail section says 11,000 ft for Apache Peak) |
+
+**Still showing the highest bike trailhead, not a summit:** Mountain High (7,892 ft; the resort's top is
+8,200 ft) and Snoqualmie (4,093 ft; the resort's top is 5,420 ft, but at Alpental, a separate mountain).
+Jon confirmed both trailhead figures earlier in 2026, so they wait for his word.
 
 ## How the data flows
 
