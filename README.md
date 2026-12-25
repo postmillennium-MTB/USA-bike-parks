@@ -965,6 +965,42 @@ Trail Miles 70 &rarr; "Nearly 60 miles", the figure on the resort's own mountain
 
 Source: deervalley.com/things-to-do/activities/mountain-biking
 
+### Size figures checked on every park (December 2026)
+
+Vertical drop, trail miles and peak elevation were compared with each resort's own pages, then with lift
+heights and independent listings where the resort publishes nothing. 20 parks changed (below), 57 held on
+at least one figure with nothing against them, and 18 could not be confirmed and were left as they were.
+The rule for vertical is unchanged: how far the lift-served trails descend, not the ski area's figure.
+Stevens Pass, Cranmore, Boyne Mountain and Snoqualmie were too high under that rule.
+
+| Park | Change | Source |
+|---|---|---|
+| Sunrise Bike Park | drop 1,325 ft &rarr; 1,500 ft; elevation Starts at 11,100 ft &rarr; Starts at 10,700 ft | sunrise.ski scenic lift page: base 9,200 ft, top 10,700 ft |
+| Mammoth Mountain Bike Park | drop 3,100 ft &rarr; 3,000 ft | Resort bike page: 3,000 vertical feet, top of the gondola to the Village |
+| Snow Valley Bike Park | drop 1,041 ft &rarr; ~840 ft | Resort trail stats: highest start 7,576 ft, lowest finish 6,740 ft |
+| Mountain High Bike Park | miles 2 mi &rarr; ~7 miles | Resort page trail lengths: 2.4 + 0.22 + 3.2 + 1 + 0.5 miles |
+| Beaver Creek Bike Park | miles 46 miles XC &rarr; 50 miles (mostly multi-use) | Vail Resorts summer tip sheet: 50 miles of mountain biking |
+| Schweitzer Mountain Bike Park | drop 1,548 ft &rarr; 1,700 ft | Resort bike page: trails descend 1,700 ft to the Village |
+| Brundage Mountain Bike Park | drop 1,555 ft &rarr; 1,800 ft; miles 26 miles &rarr; 30+ miles | Resort bike page: 1,800 ft total bike park vertical, 30+ miles |
+| Mt. Abram Bike Park | drop 415 ft &rarr; 1,037 ft; miles 19 miles &rarr; 8.5 miles | Singletracks: 1,000 ft, 8.5 miles; Wikipedia: Way Back Machine lift 1,037 ft |
+| Marquette Mountain Bike Park | drop 650 ft &rarr; 540 ft | Resort summer stats page: vertical drop 540 ft |
+| Boyne Mountain Bike Park | drop ~500 ft &rarr; 438 ft | Resort stats page: Mountain Express 438 ft; its bike page names that lift |
+| Loon Mountain Bike Park | miles 11 miles &rarr; 15+ miles | Resort bike page: 15+ miles, 1,000 vertical feet |
+| Cranmore Bike Park | drop ~1,200 ft &rarr; ~545 ft | New England Ski History: South Quad 545 ft; Conway Daily Sun 2019: park runs on the South Quad, 500-600 ft |
+| HoliMont Bike Park | miles 10 miles &rarr; 14+ miles | Resort bike page: more than 14 miles |
+| Sugar Mountain Bike Park | drop 1,131 ft &rarr; 1,200 ft | Resort bike lift page: up 1,200 ft to the 5,300 ft peak |
+| Woodward Park City | drop 728 ft &rarr; ~350 ft | skiresort.com: Hot Laps rises 106 m (348 ft) |
+| Burke Mountain Bike Park | miles 21 mi + Kingdom Trails &rarr; 25 miles + Kingdom Trails | VermontBiz 2026 season notice: 24 trails across 25 miles. VERTICAL NEEDS JON'S CALL: 2,115 ft is from the summit; the bike chairlift (Sherburne Express) rises 563 ft |
+| Massanutten Bike Park | elevation 3,281 ft &rarr; 2,922 ft | DCSki: summit 2,922 ft |
+| Stevens Pass Bike Park | drop ~1,800 ft &rarr; ~1,000 ft | skiresort.com: Hogsback Express rises 307 m (1,007 ft); 1,800 ft is the ski figure |
+| Summit Bike Park — Snoqualmie Pass | drop 1,447 ft &rarr; 1,000 ft; miles 10 miles (11 trails) &rarr; 11+ miles (14+ trails) | Resort: 1,000 ft of vertical; over 11 miles, 14+ trails; Silver Fir lift 313 m (1,027 ft) |
+| Grand Targhee Bike Park | miles 17 miles lift-served &rarr; 18 miles lift-served | Resort summer stats: 15.2 + 2.8 downhill miles |
+
+**Left open for the author:** Deer Valley's vertical (the resort says up to 3,000 ft; its bike lifts span
+about 2,200 ft), Burke's (2,115 ft is from the summit; the bike chairlift rises 563 ft), Saddleback's two
+conflicting sets of figures, and what Peak Elevation means (the top of the bike lifts at Trestle and
+Keystone, the resort summit elsewhere).
+
 ## How the data flows
 
 The state/park list in the HTML (`<div class="state-section" data-state="...">`)
