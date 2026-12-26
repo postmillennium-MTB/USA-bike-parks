@@ -177,6 +177,10 @@ which is just what the `Season` stat already says).
   is the template for this state. Recheck these rows in spring, once the resorts
   announce their summer opening dates.
 - **Standing exception: Snow King Mountain (Jackson, WY)** stays on the list although its lifts don't carry bikes (its own biking page says so). Jon's reason: the 2020–2021 master plan approvals included a proposed lift-served bike park that was never built. The card's note says this. Don't remove it or flag it as out of scope; revisit only if Jon says so.
+- **Every closed park is on record in the README, and stays there** (Jon, December 2026). When a park
+  closes, pauses, reopens or is renamed, update the tables under "Closed parks" in README.md in the same
+  change, with the date, what closed and a source. Never delete a row or a closed park's card. Then run
+  `python3 -I tools/check-closed-parks.py`; GitHub runs it too and fails if a park has gone missing.
 - Keep closed parks in the list rather than deleting them — the row's own
   dimmed styling (`.park-row.closed`, ~65% opacity) already exists so a
   closed park stays visible as historical/reference context without
