@@ -11,7 +11,7 @@ Last update: December 2026.
 
 | | |
 |---|---|
-| Parks | 100 across 30 states: 92 open, 3 coming (announced / under construction), 5 closed |
+| Parks | 101 across 30 states: 92 open, 3 coming (announced / under construction), 6 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (six styles: Spike map, Summit crown, Classic, Ridgeline, Region columns, Region mosaic) |
@@ -47,6 +47,7 @@ result when it appears.
 | Mt. Hood Skibowl Bike Park | Government Camp, OR | Closed | May 2022 | All bike operations, after a lawsuit verdict | No sign of it | [BikePortland, May 6, 2022](https://bikeportland.org/2022/05/06/mt-hood-skibowl-suspends-bike-operations-due-to-lawsuit-verdict-353341), [Singletracks](https://www.singletracks.com/mtb-trails/behind-the-lawsuit-that-forced-oregons-mt-hood-skibowl-bike-park-to-close/) |
 | Plattekill Bike Park | Roxbury, NY | Closed | By July 2023; exact date not found | Lift-served biking | No sign of it | [Storm Skiing podcast with the owners, 2023](https://www.stormskiing.com/p/podcast-140-plattekill-owners-danielle), [Trailforks: closed as of March 22, 2025](https://www.trailforks.com/region/plattekill-bike-park/) |
 | Powder Mountain Bike Park | Eden, UT | Closed | Last ran summer 2023; paused February 2024 | Lift-served biking only; some trails are still open to pedal | No date given | [Powder Mountain, 2024](https://powdermountain.com/blog/lift-accessed-mountain-bike-operations), [2026 update](https://powdermountain.com/blog/2026-operations-update) |
+| Kelly Canyon Bike Park | Ririe, ID | Closed | Summer 2023; a 2022 season was planned | Lift-served biking, which began in summer 2019. Its card was taken off on October 12, 2026 as unconfirmed and restored in December 2026 | No date given | [Ski Idaho, May 2023](https://www.skiidaho.us/news/2023-summer-release), [May 2026](https://www.skiidaho.us/news/idaho-ski-areas-summer-guide), [July 2026](https://skiidaho.us/news/idaho-biking-35) |
 | Inclined Plane Trails | Johnstown, PA | Paused | December 2026 | The funicular, after a boulder shifted | Expected spring 2027 | [Inclined Plane](https://www.inclinedplane.org/faq/) |
 | Marquette Mountain Bike Park | Marquette, MI | Paused | Summer 2026 | General riding, during a chairlift replacement | No date given | [Marquette Mountain](https://www.marquettemountain.com/summer-closures-lift-upgrades/) |
 | Mountain High Bike Park | Wrightwood, CA | Paused | Summer 2026 | The bike park, after a fire and a flood | Expected summer 2027 | [Mountain High](https://mthigh.com/site/connect/blog/authors/john_mccolly/mountain-biking-on-hold-summer-26) |
@@ -57,7 +58,6 @@ result when it appears.
 
 | Park | Location | Since | What closed | Source |
 |---|---|---|---|---|
-| Kelly Canyon Bike Park | Ririe, ID | "Several summers" before July 2026 | Lift-served biking, which began in 2019. It had a card here on October 12, 2026 and was taken off the same day as unconfirmed | [Ski Idaho, July 2026](https://skiidaho.us/news/idaho-biking-35) |
 | Little Switzerland | Slinger, WI | April 2023 | The bike park, over insurance | [SAM](https://www.saminfo.com/little-switzerland-puts-the-brakes-on-bike-park/) |
 | The Rock Bike Park | Franklin, WI | About 2015 | Lift-served downhill riding | Named in the guide's Wisconsin note; closing date not sourced |
 | Sunday River | Newry, ME | Not recorded | Lift-served biking | Noted in the July 2026 review below; source not recorded |
@@ -1147,6 +1147,13 @@ to ~1,056 ft. Most use the rise of the lift that carries bikes, because the old 
 ski hill's. Dodge Ridge gained a drop (~795 ft). Mt. Hood Skibowl, Powder Mountain and
 Plattekill were marked Closed. Still unconfirmed: the drops at Woodward Tahoe, Giants Ridge and
 Detroit Mountain.
+
+### Kelly Canyon restored as Closed (December 2026)
+
+Kelly Canyon Bike Park (Ririe, ID) is back on the guide, marked Closed, under the rule that closed parks
+stay on record. Ski Idaho's yearly summer releases date the closure: a bike season planned for 2022, the
+resort shut for the summers of 2023 and 2024, and no lift-served biking in 2026. Idaho 6 &rarr; 7 parks,
+total 100 &rarr; 101.
 
 ## Known data issues — please review
 
