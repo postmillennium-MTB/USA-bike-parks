@@ -11,7 +11,7 @@ Last update: December 2026.
 
 | | |
 |---|---|
-| Parks | 100 across 30 states: 95 open, 3 coming (announced / under construction), 2 closed |
+| Parks | 100 across 30 states: 92 open, 3 coming (announced / under construction), 5 closed |
 | Loam Pass | 43 parks flagged (checked against loampass.com, Dec 3, 2026) |
 | Map | Real US state-boundary polygons baked into the file — no tile server, no API key |
 | Views | Map (with road-trip mode), Stats, Mountain (six styles: Spike map, Summit crown, Classic, Ridgeline, Region columns, Region mosaic) |
@@ -50,6 +50,9 @@ author rode somewhere unless they say so.
 - races, festivals and local history or geography
 
 **Sources.** Every claim needs one that can be checked. If there is none, leave the claim out.
+In this guide they are listed per park in the `sources/` folder, one file per region, with a
+"Not confirmed" line for what the check could not settle. Update the park's entry there whenever
+its card changes.
 
 ## Sister guides
 
@@ -1089,6 +1092,17 @@ chart, the map, stats, and mountain views** — nothing else needs touching,
 *except* for the one thing markup can't supply: coordinates (see below).
 
 ---
+
+### All 100 cards rewritten (December 2026)
+
+Every card note was rewritten to "How park cards are written" and its facts re-sourced; see
+`sources/`. Size figures that moved: Taos 1,992 to ~1,220 ft, Sundance 2,147 to ~1,290 ft,
+Mountain Creek 1,040 to 846 ft, Waterville Valley 858 to 584 ft, Spirit Mountain 678 to 562 ft,
+Pine Mountain ~500 to ~362 ft, Chestnut 475 to 403 ft, Bryce ~500 to ~440 ft, Plattekill 1,100
+to ~1,056 ft. Most use the rise of the lift that carries bikes, because the old figure was the
+ski hill's. Dodge Ridge gained a drop (~795 ft). Mt. Hood Skibowl, Powder Mountain and
+Plattekill were marked Closed. Still unconfirmed: the drops at Woodward Tahoe, Giants Ridge and
+Detroit Mountain.
 
 ## Known data issues — please review
 
