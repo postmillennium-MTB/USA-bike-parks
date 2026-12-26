@@ -28,6 +28,50 @@ This file is the running log of changes, newest sections near the bottom of
 
 ---
 
+## Closed parks
+
+<!-- CLOSED-PARKS:BEGIN -->
+**Closed parks stay on record** (Jon's rule, December 2026). A park that closes keeps its card,
+marked Closed, and gets a row here with the date, what closed and a source. Rows are never deleted:
+a park that reopens or changes its name moves to the last table. `tools/check-closed-parks.py`
+runs on GitHub after every change and fails if a park goes missing from these tables or from the
+guide. The check reports the problem; it can't stop a change made directly on `main`, so fix a red
+result when it appears.
+
+### Closed or paused, still on the guide
+
+| Park | Location | Status | Since | What closed | Coming back? | Source |
+|---|---|---|---|---|---|---|
+| China Peak Bike Park | Lakeshore, CA | Closed for good | After summer 2026, announced June 2026 | The lift-served bike park | No | [Singletracks](https://www.singletracks.com/mtb-trails/2026-continues-to-be-rough-on-resorts-as-another-bike-park-closes/) |
+| Dodge Ridge Bike Park | Pinecrest, CA | Closed | Summer 2026; last ran in 2025 | The bike park | No date given | [Dodge Ridge](https://summer.dodgeridge.com/mountain-biking/) |
+| Mt. Hood Skibowl Bike Park | Government Camp, OR | Closed | May 2022 | All bike operations, after a lawsuit verdict | No sign of it | [BikePortland, May 6, 2022](https://bikeportland.org/2022/05/06/mt-hood-skibowl-suspends-bike-operations-due-to-lawsuit-verdict-353341), [Singletracks](https://www.singletracks.com/mtb-trails/behind-the-lawsuit-that-forced-oregons-mt-hood-skibowl-bike-park-to-close/) |
+| Plattekill Bike Park | Roxbury, NY | Closed | By July 2023; exact date not found | Lift-served biking | No sign of it | [Storm Skiing podcast with the owners, 2023](https://www.stormskiing.com/p/podcast-140-plattekill-owners-danielle), [Trailforks: closed as of March 22, 2025](https://www.trailforks.com/region/plattekill-bike-park/) |
+| Powder Mountain Bike Park | Eden, UT | Closed | Last ran summer 2023; paused February 2024 | Lift-served biking only; some trails are still open to pedal | No date given | [Powder Mountain, 2024](https://powdermountain.com/blog/lift-accessed-mountain-bike-operations), [2026 update](https://powdermountain.com/blog/2026-operations-update) |
+| Inclined Plane Trails | Johnstown, PA | Paused | December 2026 | The funicular, after a boulder shifted | Expected spring 2027 | [Inclined Plane](https://www.inclinedplane.org/faq/) |
+| Marquette Mountain Bike Park | Marquette, MI | Paused | Summer 2026 | General riding, during a chairlift replacement | No date given | [Marquette Mountain](https://www.marquettemountain.com/summer-closures-lift-upgrades/) |
+| Mountain High Bike Park | Wrightwood, CA | Paused | Summer 2026 | The bike park, after a fire and a flood | Expected summer 2027 | [Mountain High](https://mthigh.com/site/connect/blog/authors/john_mccolly/mountain-biking-on-hold-summer-26) |
+| Pajarito Bike Park | Los Alamos, NM | Paused | Summer 2026 | Lift-served biking, during snowmaking work | No date given | [Pajarito, July 2026](https://www.pajarito.ski/gm-summer-update/) |
+| Telluride Bike Park | Telluride, CO | Paused | Summer 2026 | The downhill bike park, for lift work | 2027, dates not announced | [Telluride](https://tellurideskiresort.com/bike-park) |
+
+### Closed, no card on the guide
+
+| Park | Location | Since | What closed | Source |
+|---|---|---|---|---|
+| Kelly Canyon Bike Park | Ririe, ID | "Several summers" before July 2026 | Lift-served biking, which began in 2019. It had a card here on October 12, 2026 and was taken off the same day as unconfirmed | [Ski Idaho, July 2026](https://skiidaho.us/news/idaho-biking-35) |
+| Little Switzerland | Slinger, WI | April 2023 | The bike park, over insurance | [SAM](https://www.saminfo.com/little-switzerland-puts-the-brakes-on-bike-park/) |
+| The Rock Bike Park | Franklin, WI | About 2015 | Lift-served downhill riding | Named in the guide's Wisconsin note; closing date not sourced |
+| Sunday River | Newry, ME | Not recorded | Lift-served biking | Noted in the July 2026 review below; source not recorded |
+| Wisp Resort | McHenry, MD | Not recorded | The lift-served downhill park | Noted in the July 2026 review below; source not recorded |
+
+### Reopened, renamed or removed
+
+| Park | What happened |
+|---|---|
+| Bald Mountain Bike Park @ Sun Valley | Renamed Bald Mountain / Sun Valley |
+| Summit Bike Park at Snoqualmie Pass | Renamed Summit Bike Park — Snoqualmie Pass |
+
+<!-- CLOSED-PARKS:END -->
+
 ## How park cards are written
 
 The standard for all four PMR park guides (USA, Canada, New Zealand and Europe), set by the
