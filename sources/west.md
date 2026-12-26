@@ -295,6 +295,23 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Straight-line distances are worked out from the map pin, which is approximate.
 - **Not confirmed:** Sources differ on the opening year (Lift Blog 2003, Singletracks 2004). Deity's home base was not confirmed, so the note doesn't place it in Idaho. The resort lists a Northwest Cup for June 19-21 without a year (the weekdays fit 2026).
 
+## Kelly Canyon Bike Park
+
+- Opening planned for June 29, 2019; Lift 4; 19 miles; about 1,000 ft; mostly beginner and intermediate; Josh Hult, professional mountain biker from Idaho Falls: <https://www.seattletimes.com/seattle-news/northwest/kelly-canyon-ski-resort-bike-park-nears-opening-day/>
+- About 80% green or blue; 1,000 ft; 20 miles: <https://www.eastidahonews.com/2019/05/kelly-canyon-to-offer-lift-serviced-mountain-biking-this-summer/>
+- Opened in summer 2019: <https://skiidaho.us/news/idaho-biking-35>
+- 2022: owners expected lift-served biking by June 30: <https://skiidaho.us/news/ski-idaho-summer-2022>
+- 2023: closed for the summer for repairs and upgrades, Lift 4 being replaced: <https://www.skiidaho.us/news/2023-summer-release>
+- 2024: closed for a second summer; new owners; 10-year plan with a new lift: <https://www.skiidaho.us/news/summer-2024>
+- May 27, 2026: no lift-served biking this summer; lodge, base area, parking and snowmaking; 10-year plan: <https://www.skiidaho.us/news/idaho-ski-areas-summer-guide>
+- July 29, 2026: has not operated for several summers: <https://skiidaho.us/news/idaho-biking-35>
+- First lift in 1959 was an old boat, which photos suggest a rope tow pulled: <https://www.yardbarker.com/skiing/articles/this_idaho_ski_areas_first_lift_was_a_boat/s1_17376_43745886>
+- Josh Hult, BMX and mountain bike pro: <https://www.mongoose.com/pages/josh-hult>
+- Size: Trailforks gives 988 ft for the bike trails, close to the published 1,000 ft: <https://www.trailforks.com/region/kelly-canyon-resort-29081/?activitytype=1>
+- Map pin: the ski area's coordinates on Wikipedia: <https://en.wikipedia.org/wiki/Kelly_Canyon>
+- Straight-line distances are worked out from the map pin, which is approximate.
+- **Not confirmed:** Whether the planned 2022 season ran, and whether bikes ran in summer 2025 (nothing says they did). The rise of Lift 4 itself. Whether the new Lift 4 was finished.
+
 ## Whitefish Bike Park
 
 - Renamed June 2007 after about sixty years as Big Mountain; company formed 1947 with community shareholders: <https://en.wikipedia.org/wiki/The_Big_Mountain>
