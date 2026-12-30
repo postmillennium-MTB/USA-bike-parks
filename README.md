@@ -1159,8 +1159,8 @@ total 100 &rarr; 101.
 
 Jon's decision, December 29, 2026: closed parks stay in the drop ranking, the averages and the park
 total for now. The closed cards say "2027 Season: May stay closed, stay tuned", except China Peak,
-whose owner has closed it for good. **Recheck every closed and paused park in April 2027**, when
-resorts announce their summer plans, then update or remove that line and settle the ranking.
+whose owner has closed it for good. **Recheck every closed and paused park in early May 2027**, once
+resorts have announced their summer plans, then update or remove that line and settle the ranking.
 
 ## Known data issues — please review
 
