@@ -67,6 +67,10 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Pine Marten Express 1986, world's first height-adjustable detachable quad; stratovolcano; ski area on north side: <https://en.wikipedia.org/wiki/Mount_Bachelor_ski_area>
 - Size (already ok): No page I opened states 1,361 ft (earlier check held it). Trailforks' MTB row says 1,739 ft for the mapped region <https://www.mtbachelor.com/the-mountain/bike-park/info/> <https://www.trailforks.com/region/mt-bachelor-bike-park/>
 - Straight-line distances are worked out from the map pin, which is approximate.
+- Redline designed and built by Paul Lissette (Dirt Mechanics) and Kyle Jameson; Storch: 'it's exactly what Bend needed': <https://traveloregon.com/things-to-do/outdoor-recreation/bicycling/mountain-biking/oregons-flourishing-freeride-mountain-biking-scene-with-carson-storch>
+- Redline two miles long; Storch headlined the 2026 rally: <https://www.singletracks.com/community/from-grom-to-pro-mt-bachelors-redline-rally-provides-opportunities-for-bend-locals-to-make-it-big/>
+- NW Cup's first visit, 2026: <https://www.vitalmtb.com/community/NW%20Cup/blog/08/12/2026/entry/150716>
+- Argonaut builds carbon bikes in Bend, road and gravel: <https://www.cyclingweekly.com/news/carbon-done-differently-a-visit-to-argonaut-cycles-headquarters> <https://bendmagazine.com/custom-bikes-in-central-oregon/>
 - **Not confirmed:** E-bike policy: the resort page does not mention it; Trailforks shows one trail allowing them. No bike maker in Bend was confirmed.
 
 ## Mt. Hood Skibowl Bike Park
@@ -80,6 +84,7 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Season (Same): <https://gearjunkie.com/news/mount-hood-skibowl-closed-accident>
 - Lift Ticket (No bike tickets sold): <https://skibowl.com/summer/>
 - Size (already ok): About 1,500 ft (Wikipedia, ski figure) <https://en.wikipedia.org/wiki/Mount_Hood_Skibowl>
+- Straight-line distances are worked out from the map pin, which is approximate.
 - **Not confirmed:** No 2025 or 2026 page states outright that the bike park is still closed; the evidence is the 2022 suspension, Singletracks' August 2024 update and the resort's summer page. Worth a phone call to the resort.
 
 ## Stevens Pass Bike Park
@@ -189,6 +194,7 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Zink: Carson High graduate, 2023 Rampage win, land just north of Reno, Cam Zink Invitational since 2018: <https://tahoequarterly.com/fall-2024/the-high-flying-legacy-of-cam-zink>
 - Size (still unconfirmed): No resort bike figure. Mountain-Forecast's Boreal bike-park page gives 152 m (499 ft) total vertical with the highest trailhead at 2,339 m, which matches the card. Against that, two lift databases give the Castle Peak chair a rise of only about 57 m (185 ft) over 382 m; one of them files it under Sugar Bowl, and the other lists station elevations that differ by 257 m. If the short figure is right, 500 ft is the whole hill, not the bike lift. <https://www.mountain-forecast.com/bike-parks/Boreal-Mountain-Resort> <https://www.lift-world.info/en/lifts/13455/datas.htm> <https://www.skiresort.com/en/ski-resort/boreal/ski-lifts/l94443/>
 - Straight-line distances are worked out from the map pin, which is approximate.
+- The park page names the lift and trails but gives no drop: <https://www.rideboreal.com/explore/facilities/our-parks/>
 - **Not confirmed:** The bike vertical (see size). Exact 2026 season end. The Trailforks region page would not open. The Tahoe Quarterly piece says Zink's home was in Hawaii in 2024.
 
 ## Mountain High Bike Park
@@ -356,10 +362,13 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Four new Sweetwater trails in 2021: <https://www.freeskier.com/jackson-hole-mountain-resort-unveils-wicked-bike-park-expansion>
 - Lower Deer Jump by Cam Zink's Sensus R.A.D. crew, opened 2024; 21 trails; 1,276 ft: <https://www.singletracks.com/?p=684284>
 - Friday Night Bikes, Big Mountain Enduro race 5, JH Downhill Championships $6,500: <https://www.jacksonhole.com/bike-park>
-- 2004 Teton Pass agreement and downhill-only designation: <https://visitjacksonhole.com/the-genesis-of-teton-pass-trails>
+- Illegal trails found on Teton Pass in 2004, then an agreement and downhill-only designation: <https://visitjacksonhole.com/the-genesis-of-teton-pass-trails>
 - Season (2026 opening was June 13 (Freeskier) and the last Sunday Funday was Sept 13. Exact closing day not confirmed): <https://freeskier.com/bike-park-opening-dates-across-the-mountain-west>
 - Size (already ok): Resort: Sweetwater Gondola rises 1,276 ft (a lift's rise); Singletracks gives the same for the bike park <https://www.jacksonhole.com/sweetwater-gondola-summer> <https://www.singletracks.com/?p=684284>
-- **Not confirmed:** Total trail miles. 'Trail Miles: 21 trails' on the card is a count under a miles label.
+- Teton Pass wording corrected December 31, 2026: officials found illegal trails in 2004; the agreement came after that, with no year given: <https://visitjacksonhole.com/the-genesis-of-teton-pass-trails>
+- Friday Night Bikes, July 3 to September 4, 2026, 4 to 7 pm: <https://www.jacksonhole.com/bike-park>
+- Straight-line distances are worked out from the map pin, which is approximate.
+- **Not confirmed:** Total trail miles. The card's stat was relabelled from 'Trail Miles' to 'Trails' on December 31, 2026, because 21 is a count.
 
 ## Snow King Mountain
 
@@ -369,6 +378,7 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Wyoming's first ski area; rope tow 1939; Leitner-Poma gondola replaced Summit lift 2021: <https://en.wikipedia.org/wiki/Snow_King_Mountain>
 - Stio, founded 2011, headquartered in Jackson Hole: <https://sgbonline.com/pressrelease/stio-celebrates-15-years-of-chasing-bliss/>
 - Size (already ok): No lift-served riding, so no bike park figure. Ski vertical 1,571 ft, not for the card <https://snowkingmountain.com/activities/biking/>
+- Straight-line distances are worked out from the map pin, which is approximate.
 - **Not confirmed:** No 2026 news found on whether the approved bike park is still planned. That it was never built rests on the author's note and the resort's no-bikes statement; the news reports say bike trails and a bike zone were approved, without the words 'lift-served'.
 
 ## Grand Targhee Bike Park

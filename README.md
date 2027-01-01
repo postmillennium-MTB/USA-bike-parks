@@ -1162,6 +1162,15 @@ total for now. The closed cards say "2027 Season: May stay closed, stay tuned", 
 whose owner has closed it for good. **Recheck every closed and paused park in early May 2027**, once
 resorts have announced their summer plans, then update or remove that line and settle the ranking.
 
+### 13 cards rewritten after the voice review (December 31, 2026)
+
+Boyne Mountain, Hatley Pointe, Powder Ridge, Marquette, Mt. Bachelor, Jackson Hole, Trestle, Vail,
+Woodward Tahoe, Breckenridge, Snow King, Pine Mountain and Mt. Hood Skibowl were reworded to sound like
+the author. Breckenridge's opinion lines and Trestle's opening line are unchanged. New sources are in
+`sources/`. Three corrections: Jackson Hole's "21 trails" now sits under "Trails", not "Trail Miles"; its
+Teton Pass sentence no longer dates the agreement to 2004; and Trestle's drop-down gives the Colorado
+Freeride Festival as 2012 to 2017 instead of saying it still runs. No vertical drop, status or pin changed.
+
 ## Known data issues — please review
 
 ### Coordinates are estimates, not sourced

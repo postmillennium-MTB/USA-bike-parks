@@ -40,6 +40,9 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Closed to general public in summer 2026, trails and lift open only during three competitive events: <https://www.marquettemountain.com/summer/downhill-bike-park/>
 - Expected Return (Both resort notices on the closure give no reopening date; neither mentions 2027): <https://www.marquettemountain.com/summer-closures-lift-upgrades/>
 - Size (already ok): 540 ft kept from the earlier resort-page check. The new Rocket lift serves 155 m (about 509 ft) per SnowBrains; not confirmed that this is the bike lift <https://snowbrains.com/new-triple-rocket-chairlift-at-marquette-mountain-mi-nearly-complete/>
+- June 2026 post: lift ran for bikes during Trails Fest; no word on next summer: <https://www.marquettemountain.com/?p=19224>
+- New Rocket described with no mention of bikes: <https://snowbrains.com/new-triple-rocket-chairlift-at-marquette-mountain-mi-nearly-complete/>
+- Straight-line distances are worked out from the map pin, which is approximate.
 - **Not confirmed:** Whether the bike park returns in 2027 and whether the new Rocket will carry bikes. Whether Framed still sells the Marquette (source is from January 2017). No bike maker based in Marquette was found. The Mining Journal also reports junior riders under 14 from Marquette winning at nationals; left off because they are children.
 
 ## Pine Mountain Bike Park
@@ -54,6 +57,8 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Season (Resort bike page): <https://www.pinemountainresort.com/mountain-biking/>
 - Size (corrected): Trailforks 362 ft; Indy Pass 364 ft per the earlier check <https://trailforks.com/region/pine-mountain-60144> <https://www.singletracks.com/mtb-trails/pine-mountain-resort-in-michigan-is-doubling-down-on-summer-mtb-trails/> <https://upwordmichigan.com/pinemountainexpansion/>
 - Straight-line distances are worked out from the map pin, which is approximate.
+- Ski jump record, 144 m, Marius Lindvik, 2018: <https://en.wikipedia.org/wiki/Pine_Mountain_Jump>
+- Lift not set up for bikes in 2024; shuttle trailer donated by the trail network: <https://www.singletracks.com/mtb-trails/pine-mountain-resort-in-michigan-is-doubling-down-on-summer-mtb-trails/>
 - **Not confirmed:** The resort's page says June 20 without a year; 2026 is inferred from June 20 falling on the Saturday the lift runs. No well-known racer or bike maker from the Iron Mountain area was found in two searches.
 
 ## Boyne Mountain Bike Park
@@ -66,6 +71,10 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - e-Bikes (That is all the resort's page says; it does not rule out Class 1): <https://www.boynemountain.com/summer-activities/biking>
 - Size (already ok): 438 ft kept from the earlier resort-page check; bike page confirms the Mountain Express is the bike lift <https://www.boynemountain.com/summer-activities/biking>
 - Straight-line distances are worked out from the map pin, which is approximate.
+- Mountain Express, 1992, 'America's first six-seat high-speed chairlift' (Boyne's words; Lift Blog readers say Mont Orignal, Quebec, had one in 1991): <https://www.boyneresorts.com/about>
+- Mountain Express runs bike racks all summer; disc brakes and front suspension required: <https://www.boynemountain.com/summer-activities/biking>
+- Hemlock: installed at Sun Valley in 1936, shipped by rail to Boyne in 1948, terminals keep original structural steel: <https://www.worldatlas.com/places/the-oldest-ski-lifts-running-in-america.html>
+- Hemlock came from Dollar Mountain: <https://liftblog.com/2015/09/14/the-worlds-first-chairlift-almost/>
 - **Not confirmed:** The $60/$100 rental prices on the card are not on the bike page now, and no total trail miles were found. Whether Hemlock itself carries riders in summer was not confirmed. Class 1 e-bikes are not mentioned by the resort.
 
 ## Spirit Mountain Bike Park
@@ -146,6 +155,7 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Eastern States Cup 2026: DH May 3, enduro May 17: <https://www.pinkbike.com/news/details-announced-for-the-2026-maxxis-eastern-states-cup-presented-by-mtb-shock-lab-season.html>
 - Size (already ok): 419 ft (Two Wheeled Wanderer); ski area about 417 ft, 800 ft summit and 383 ft base (Wikipedia) <https://www.twowheeledwanderer.com/posts/mountain-bike-parks-united-states/> <https://en.wikipedia.org/wiki/Powder_Ridge_Ski_Area>
 - Straight-line distances are worked out from the map pin, which is approximate.
+- Lifts first carried bikes in June 2016 (story dated by its address, August 11, 2016): <https://fox61.com/2016/08/11/powder-ridge-launches-mountain-biking-on-trails/>
 - **Not confirmed:** Opening days: the card says Wed-Sat, the state tourism listing (updated April 2025) says Fri-Sun. The park's own page gives no 2026 days. No closing notice found.
 
 ## Mountain Creek Bike Park
@@ -196,6 +206,7 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - Opens (It opened as planned): <https://wlos.com/news/local/hatley-pointe-mountain-bike-park-opens-lift-western-north-carolina-access-trails>
 - Size (already ok): 700 ft (Wikipedia, and Trailforks for the bike park). Wikipedia's own elevations, 4,700 ft and 3,900 ft, would make 800 ft. <https://www.trailforks.com/region/hatley-pointe-bike-park-74857/> <https://en.wikipedia.org/wiki/Hatley_Pointe>
 - Straight-line distances are worked out from the map pin, which is approximate.
+- Trails from green to double black: <https://wlos.com/news/local/hatley-pointe-mountain-bike-park-opens-lift-western-north-carolina-access-trails>
 - **Not confirmed:** The exact opening day (Aug 1 was announced; the news report says 'beginning of August'), when the first season ended, and whether it is 12 or 14 trails.
 
 ## Blue Mountain Bike Park
