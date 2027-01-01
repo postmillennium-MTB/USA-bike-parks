@@ -14,6 +14,8 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - About 67 miles west of Denver; 40+ miles of trail: <https://www.trestlebikepark.com>
 - Size (already ok): Not re-checked in depth (1,810 ft corrected earlier) <https://www.trestlebikepark.com>
 - Straight-line distances are worked out from the map pin, which is approximate.
+- Jury Duty is one of the Bill of Rights trail names: <https://trestle-bike-park.netlify.app/about-trestle-bike-park>
+- The drop-down used to say the park 'is home to' the Colorado Freeride Festival; it now gives 2012 to 2017, to match the note.
 - **Not confirmed:** The park's history page was only readable on a Netlify copy of the park site; trestlebikepark.com's own copy was rate-limited. No source found for a post-2017 festival. 2026 dates conflict: weekends from May 30, then daily from June 12 (resort hours page) or June 19 (Freeskier). No local-born pro racer or Grand County bike maker found.
 
 ## Keystone Bike Park
@@ -42,6 +44,7 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - QuietKat founded Eagle 2012, moving to Irvine, California 2024: <https://coloradosun.com/2024/05/22/outdoor-businesses-leaving-colorado-quietkat/>
 - e-Bikes (Discover Vail: only Class 1 on Vail Mountain; all bike trails open to them): <https://discovervail.com/things-to-do/e-biking/>
 - Size (already ok): Not contradicted; not re-derived <https://news.vailresorts.com/VailMountainSummer>
+- Straight-line distances are worked out from the map pin, which is approximate.
 - **Not confirmed:** Whether e-bikes may ride the gondolas. Which venue or slopes the 1994 and 2001 races used relative to today's trails.
 
 ## Snowmass Bike Park
@@ -165,6 +168,9 @@ Where each fact on the park cards comes from, checked December 25, 2026. "Not co
 - 2026 season June 12 to Labor Day; intermediate and above: <https://news.vailresorts.com/BreckSummerTips>
 - Season (2026 dates were June 12 to Sept 7, daily): <https://news.vailresorts.com/summer-dates-2026>
 - Size (already ok): not re-checked beyond the earlier 'Held' <https://www.breckenridge.com/-/aemasset/digital-experience-assets-library/destination-resorts/breckenridge/mountain-operations/summer-2026/20260624_BR_summer-biking-trail_map_001.pdf>
+- RMU began with friends building skis in a garage; Main Street shop opened 2011: <https://mtntownmagazine.com/?p=27524>
+- Bikes load on the Colorado SuperChair at the base of Peak 8: <https://www.breckenridge.com/explore-the-resort/activities-and-events/summer-activities/mountain-biking.aspx>
+- Straight-line distances are worked out from the map pin, which is approximate.
 - **Not confirmed:** The author's 'ideal for a family outing' sits awkwardly with the 2026 map, which says no beginner-rated trails were lift-accessed that summer (already on the card as a stat). RMU's headquarters was not checked, so the note only says it has a shop in town.
 
 ## Mighty Argo / Virginia Canyon Mountain Park
